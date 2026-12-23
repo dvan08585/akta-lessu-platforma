@@ -4,6 +4,7 @@ import { viewIntro, viewMap, viewGate, viewNotebook, viewAkta, viewBody, viewInb
 import { viewProtokol } from "./ui/protokol";
 import { viewPaszport } from "./ui/paszport";
 import { viewLiczby } from "./ui/liczby";
+import { viewSprostowanie } from "./ui/sprostowanie";
 import { sendEvent } from "./engine/wspolny";
 import { save } from "./engine/state";
 import { viewInterlude } from "./ui/interludes";
@@ -43,6 +44,7 @@ function route() {
   else if (hash.startsWith("#/protokol")) view = viewProtokol(app);
   else if (hash.startsWith("#/paszport")) view = viewPaszport(app);
   else if (hash.startsWith("#/liczby")) view = viewLiczby(app);
+  else if (hash.startsWith("#/sprostowanie")) view = viewSprostowanie(app);
   else if (hash.startsWith("#/ustawienia")) view = viewSettings(app);
   else if (hash.startsWith("#/akta")) view = viewAkta(app);
   else if (hash.startsWith("#/o-ciele")) view = viewBody(app);

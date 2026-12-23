@@ -284,3 +284,16 @@ describe("nazwa fundacji", () => {
     expect(seen).toBeGreaterThan(10);
   });
 });
+
+// Sprostowanie: szkic po finale. Nie może zdradzać aktu III ani łączyć żyjących badaczy z fikcją.
+import sprostowanie from "../src/content/sprostowanie.json";
+describe("sprostowanie", () => {
+  const all = JSON.stringify(sprostowanie);
+  it("każda pozycja ma znany rodzaj i treść", () => {
+    for (const i of sprostowanie.items) { expect(Object.keys(sprostowanie.kinds)).toContain(i.kind); expect(i.what.length).toBeGreaterThan(3); expect(i.text.length).toBeGreaterThan(40); }
+  });
+  it("nie zdradza aktu III i nie wymienia żyjących osób", () => {
+    for (const word of ["Walewski", "Kassij", "heptagram", "ojciec", "ojcem", "Florek", "Łutowicz", "2040"]) expect(all.includes(word), word).toBe(false);
+  });
+  it("nazwa fundacji jest podstawiana, nie wpisana", () => { expect(all.includes("{FUNDACJA}")).toBe(true); });
+});

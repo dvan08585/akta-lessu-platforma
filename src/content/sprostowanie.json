@@ -1,0 +1,90 @@
+{
+  "status": "SZKIC. Widoczny tylko w trybie biegłego. Przed pokazaniem graczom: akceptacja autora i lektura historyka. Fakty pochodzą z raportu naukowego panelu (docs/panel-2026-11/06-nauka.md) i z weryfikacji 23 XII 2026.",
+  "title": "Sprostowanie",
+  "lead": "Akta, które czytałeś, są częścią powieści. Część z nich stoi na źródłach, część na tradycji, część zmyśliliśmy. Uczciwość biegłego wymaga, żeby to rozdzielić.",
+  "leadF": "Akta, które czytałaś, są częścią powieści. Część z nich stoi na źródłach, część na tradycji, część zmyśliliśmy. Uczciwość biegłego wymaga, żeby to rozdzielić.",
+  "kinds": {
+    "zrodla": "W źródłach",
+    "tradycja": "Tradycja i legenda",
+    "nauka": "Nauka",
+    "zmyslone": "Zmyślone w tej historii"
+  },
+  "items": [
+    {
+      "kind": "zrodla",
+      "what": "Zdobycie Sandomierza zimą 1259/1260",
+      "text": "Najazd ruszył jesienią 1259 r., miasto padło na początku lutego 1260 r., po układach, których nie dotrzymano. Piszą o tym Jan Długosz i kronika halicko-wołyńska. W aktach stoi „pod rokiem 1260”, bo kronikarze liczyli lata różnie."
+    },
+    {
+      "kind": "zrodla",
+      "what": "Piotr z Krępy",
+      "text": "U Długosza dowodzi obroną i ginie po kapitulacji. Długosz pisał dwa wieki później. Liczba dni oblężenia i okoliczności śmierci są jego albo nasze."
+    },
+    {
+      "kind": "tradycja",
+      "what": "Sadok i czterdziestu ośmiu braci",
+      "text": "Śmierć dominikanów w czasie najazdu jest wiarygodna. Liczba czterdziestu dziewięciu i śpiew Salve Regina pochodzą z tradycji zakonu, zapisanej późno. Kult zatwierdzono w 1807 r."
+    },
+    {
+      "kind": "tradycja",
+      "what": "Halina Krępianka",
+      "text": "Legenda. Opowiada się ją w mieście i na Podziemnej Trasie. Żadne źródło z epoki jej nie zna."
+    },
+    {
+      "kind": "zrodla",
+      "what": "Rok 1287",
+      "text": "Sandomierza wtedy nie zdobyto. Miasto stało już na nowym wzgórzu, po lokacji z 1286 r., a stare, przy św. Jakubie, leżało w zgliszczach."
+    },
+    {
+      "kind": "zrodla",
+      "what": "Klasztor św. Jakuba",
+      "text": "Założony w 1226 r. Skasowany w 1864 r., po powstaniu styczniowym. Dominikanie wrócili w 2001 r."
+    },
+    {
+      "kind": "zrodla",
+      "what": "Podziemia pod Rynkiem",
+      "text": "To piwnice i składy kupieckie z XIV i XV w., nie lochy wojenne. W latach 60. XX w. miasto zaczęło się zapadać. Program ratunkowy opracowali naukowcy z Akademii Górniczo-Hutniczej, prace prowadzili górnicy z Bytomia. Trasę otwarto w 1977 r.: 34 pomieszczenia, 470 metrów."
+    },
+    {
+      "kind": "nauka",
+      "what": "Less i woda",
+      "text": "Less stoi pionową ścianą, dopóki jest suchy. Nasycony wodą traci strukturę i osiada. To jest prawdziwy powód sandomierskich zapadlisk i prawdziwy zawód geolożki."
+    },
+    {
+      "kind": "nauka",
+      "what": "Osiemnaście herców",
+      "text": "Opowieść o infradźwięku, który wywołuje lęk, zaczęła się od jednej piwnicy w Coventry. Najstaranniejszy eksperyment, z 79 osobami, jej nie potwierdził: dziwne wrażenia zależały od oczekiwań, nie od dźwięku. W powieści ton działa. W laboratorium nie musi."
+    },
+    {
+      "kind": "nauka",
+      "what": "Dźwięk przez kość",
+      "text": "Przewodnictwo kostne jest faktem: dźwięk dochodzi do ucha wewnętrznego także przez kości czaszki. Czysty ton skupia energię w jednej częstotliwości, stąd wrażenie, że rezonuje w ciele."
+    },
+    {
+      "kind": "zrodla",
+      "what": "Krzemień pasiasty i Góry Pieprzowe",
+      "text": "Krzemień pasiasty wydobywano pod Krzemionkami już w neolicie; kopalnie są na liście UNESCO od 2019 r. Góry Pieprzowe to łupki kambryjskie, około pięciuset milionów lat, rezerwat od 1979 r."
+    },
+    {
+      "kind": "zmyslone",
+      "what": "Profesor Sarama i protokół z 1959 roku",
+      "text": "Nie było takiego profesora ani takiego protokołu. Na wzgórzu św. Jakuba kopali wtedy prawdziwi archeolodzy i znaleźli co innego, między innymi szachy, które leżą dziś na Zamku."
+    },
+    {
+      "kind": "zmyslone",
+      "what": "Fundacja, program, komisarz, jubiler",
+      "text": "Fundacja {FUNDACJA}, program „Sandomierz Pod Spodem”, komisarz Zieliński i jubiler Jaromin nie istnieją. Zawieszka, która grzeje się przy bramie, też nie."
+    },
+    {
+      "kind": "zmyslone",
+      "what": "Hotel",
+      "text": "Hotel przy Rynku istnieje. Wanda, pokoje, piwnica i wszystko, co się w nich dzieje, są zmyślone."
+    },
+    {
+      "kind": "zmyslone",
+      "what": "Roczniki, inwentarze, pomiary",
+      "text": "Dokumenty w aktach napisaliśmy sami, na wzór prawdziwych. Mają prawo mylić się tak, jak mylili się kronikarze. Liczby z pomiarów są dobrane tak, żeby dało się je sprawdzić rachunkiem, nie tak, żeby zgadzały się z terenem."
+    }
+  ],
+  "closing": "Jeżeli chcesz wiedzieć, jak było naprawdę, miasto ma na to własne akta. Zaczynają się na Zamku i w Podziemnej Trasie."
+}
