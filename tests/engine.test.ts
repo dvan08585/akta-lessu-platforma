@@ -297,3 +297,28 @@ describe("sprostowanie", () => {
   });
   it("nazwa fundacji jest podstawiana, nie wpisana", () => { expect(all.includes("{FUNDACJA}")).toBe(true); });
 });
+
+// Seria ze źródeł: zasady pilnuje kod. Każdy odcinek w src/content/seria przechodzi walidację.
+import { validateEpisode, scoreClaims, basisLine, type SeriaEpisode } from "../src/engine/seria";
+describe("seria ze źródeł", () => {
+  const eps = Object.values(import.meta.glob("../src/content/seria/*.json", { eager: true, import: "default" })) as SeriaEpisode[];
+  it("każdy odcinek spełnia zasady serii", () => { expect(eps.length).toBeGreaterThan(0); for (const ep of eps) expect(validateEpisode(ep), ep.id).toEqual([]); });
+  it("walidacja łapie brak stopki, cytat bez cudzysłowu i brak „nie ustalono”", () => {
+    const ep: SeriaEpisode = JSON.parse(JSON.stringify(eps[0]));
+    (ep.docs[0] as unknown as { basis?: unknown }).basis = undefined;
+    const q = ep.docs.find((d) => d.basis?.kind === "zrodlo")!; q.paragraphs = ["Bez cudzysłowu."];
+    ep.claims = ep.claims.filter((c) => c.verdict !== "nie-ustalono");
+    const errs = validateEpisode(ep).join(" | ");
+    expect(errs).toContain("brak stopki źródłowej"); expect(errs).toContain("dosłownym cytatem"); expect(errs).toContain("nie ustalono");
+  });
+  it("stopka ma jeden z dwóch początków, a punktacja liczy trafienia", () => {
+    const ep = eps[0];
+    for (const d of ep.docs) expect(/^(Źródło|Rekonstrukcja redakcji na podstawie): /.test(basisLine(d)), d.id).toBe(true);
+    expect(scoreClaims(ep, Object.fromEntries(ep.claims.map((c) => [c.id, c.verdict]))).correct).toBe(ep.claims.length);
+    expect(scoreClaims(ep, {}).correct).toBe(0);
+  });
+  it("odcinki nie używają świata powieści", () => {
+    const all = JSON.stringify(eps);
+    for (const w of ["Aneta", "Zieliński", "Sarama", "Memoria", "biegł", "zawieszk", "Lessu", "Ojciec Mateusz", "Ziarno prawdy"]) expect(all.includes(w) && !(w === "biegł" && /trybie biegłego/.test(all) && all.split("biegł").length === 2), w).toBe(false);
+  });
+});

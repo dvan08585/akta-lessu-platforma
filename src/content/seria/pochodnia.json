@@ -1,0 +1,71 @@
+{
+  "id": "pochodnia",
+  "status": "ODCINEK PRÓBNY. Widoczny tylko w trybie biegłego. Bez postaci i świata powieści. Oparty na jednym przeczytanym artykule; przed pokazaniem komukolwiek trzeba wykonać listę z końca strony.",
+  "kicker": "Akta ze źródeł · odcinek próbny",
+  "title": "Pochodnia z piramid",
+  "lead": "W gablocie sandomierskiego muzeum leży gliniany stożek. Przez lata nazywano go pochodnią z piramid. Przeczytaj pięć kartek i rozdziel sześć twierdzeń na trzy szuflady. Trzecia szuflada, „nie ustalono”, jest tak samo dobra jak dwie pierwsze.",
+  "place": "Muzeum Diecezjalne, Dom Długosza",
+  "docs": [
+    {
+      "id": "gablota",
+      "title": "Kartka 1 · Gablota",
+      "paragraphs": [
+        "Dom Długosza zbudowano w 1476 r. Muzeum Diecezjalne mieści się w nim od 1937 r., a ekspozycję ułożył Karol Estreicher. Przypomina gabinet osobliwości bardziej niż dzisiejsze muzeum.",
+        "W jednej z gablot, między egipskimi figurkami uszebti i kilkoma małymi naczyniami, leży stożek z wypalonej gliny. Ma kilkanaście centymetrów długości, zaokrąglony wierzchołek i miseczkowate zagłębienie w podstawie. W zagłębieniu zostały resztki czarnej, smołowatej substancji."
+      ],
+      "basis": { "kind": "rekonstrukcja", "text": "Sz. Zdziebłowski, „»Pochodnia z piramid« w Sandomierzu. Zagadkowy zabytek w kolekcji nietypowego muzeum”, National Geographic Polska, 2024." }
+    },
+    {
+      "id": "opis",
+      "title": "Kartka 2 · Opis, z którym przyszedł",
+      "paragraphs": [
+        "Stożek trafił do muzeum razem z kilkoma ułamkami ceramiki. Ofiarodawca przekazał go z opisem: przedmiot do oświetlania korytarzy egipskich piramid. Taką informację miał dostać tam, gdzie go pozyskał.",
+        "Jak przedmiot znalazł się w jego rękach, nie wiadomo. Mógł go kupić. Mógł go znaleźć."
+      ],
+      "basis": { "kind": "rekonstrukcja", "text": "Sz. Zdziebłowski, National Geographic Polska, 2024 (jak wyżej)." }
+    },
+    {
+      "id": "badacz-1",
+      "title": "Kartka 3 · Głos badacza",
+      "paragraphs": [
+        "„Przedmiot ten został niewątpliwie przywieziony znad Nilu i ofiarowany do Muzeum, wraz z kilkoma ułamkami ceramiki, przez Karola Dąbrowskiego (1907–1992), który był konserwatorem zabytków i wykładowcą na wydziale malarstwa ściennego w warszawskiej Akademii Sztuk Pięknych”"
+      ],
+      "basis": { "kind": "zrodlo", "text": "L. Zinkow, „Nowy Filomata”; cytat za: Sz. Zdziebłowski, National Geographic Polska, 2024." }
+    },
+    {
+      "id": "dochodzenie",
+      "title": "Kartka 4 · Dochodzenie",
+      "paragraphs": [
+        "Badacz poszukał podobnych przedmiotów z Egiptu i je znalazł. Wszystko wskazuje na to, że stożek jest bardzo małym fragmentem zniszczonej amfory z czasów grecko-rzymskich. Ma zatem około dwóch tysięcy lat. Wielkie piramidy stały już wtedy od ponad dwóch tysiącleci.",
+        "Skąd smoła? Amfory na wino i oliwę wyrabiano masowo, nie zawsze z dobrej gliny. Żeby nie przesiąkały, powlekano je od środka substancją smolistą. To ona, zdaniem badacza, wywołała skojarzenie z pochodnią."
+      ],
+      "basis": { "kind": "rekonstrukcja", "text": "Sz. Zdziebłowski, National Geographic Polska, 2024, streszczenie ustaleń L. Zinkowa; zdanie o wieku piramid dodała redakcja." }
+    },
+    {
+      "id": "badacz-2",
+      "title": "Kartka 5 · Zastrzeżenie badacza",
+      "paragraphs": [
+        "„Oczywiście cały powyższy wywód nie zaprzecza używaniu tego i podobnych zaimprowizowanych narzędzi we wtórnej funkcji »pochodni« przez pomysłowych arabskich dragomanów, prowadzących nowożytnych podróżników w ciemne korytarze grobowców egipskich.”"
+      ],
+      "basis": { "kind": "zrodlo", "text": "L. Zinkow, „Nowy Filomata”; cytat za: Sz. Zdziebłowski, National Geographic Polska, 2024." }
+    }
+  ],
+  "claims": [
+    { "id": "t1", "text": "Przedmiot przywieziono z Egiptu.", "verdict": "ustalono", "doc": "badacz-1", "why": "Badacz pisze: „niewątpliwie przywieziony znad Nilu”. Podobne ułamki znalazł wśród zabytków z Egiptu." },
+    { "id": "t2", "text": "Budowniczowie piramid oświetlali nim korytarze.", "verdict": "wykluczono", "doc": "dochodzenie", "why": "Stożek ma około dwóch tysięcy lat. Kiedy go wypalano, piramidy były już starożytnością." },
+    { "id": "t3", "text": "To fragment amfory z czasów grecko-rzymskich.", "verdict": "ustalono", "doc": "dochodzenie", "why": "Tak wynika z porównania z podobnymi znaleziskami. Smoła służyła do uszczelniania naczynia." },
+    { "id": "t4", "text": "Ofiarodawca kupił przedmiot na miejscu.", "verdict": "nie-ustalono", "doc": "opis", "why": "Mógł kupić, mógł znaleźć. Źródło mówi wprost, że to niejasne." },
+    { "id": "t5", "text": "Nazwę „pochodnia z piramid” wymyśliło muzeum.", "verdict": "wykluczono", "doc": "opis", "why": "Z takim opisem przedmiot do muzeum przyszedł. Ofiarodawca powtórzył to, co usłyszał tam, gdzie go pozyskał." },
+    { "id": "t6", "text": "Ktoś kiedyś świecił tym ułamkiem w grobowcu.", "verdict": "nie-ustalono", "doc": "badacz-2", "why": "Badacz tego nie wyklucza: przewodnicy mogli używać takich ułamków jako zaimprowizowanych pochodni dla podróżnych. Dowodu nie ma w żadną stronę." }
+  ],
+  "closing": [
+    "Opis ofiarodawcy był błędny co do epoki i, być może, prawdziwy co do użycia. Tyle da się powiedzieć uczciwie.",
+    "Stożek leży w gablocie Domu Długosza, między uszebti. Można go zobaczyć."
+  ],
+  "todo": [
+    "Przeczytać artykuł L. Zinkowa w „Nowym Filomacie” i zastąpić cytaty „za” cytatami z oryginału, z rokiem i stroną.",
+    "Zapytać muzeum o kartę inwentarzową: data daru i brzmienie pierwotnego opisu.",
+    "Uzyskać zgodę muzeum na odcinek i pokazać mu tekst przed publikacją.",
+    "Dać do przeczytania historykowi albo archeologowi."
+  ]
+}

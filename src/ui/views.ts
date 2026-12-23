@@ -683,7 +683,7 @@ export function viewAkta(app: App): HTMLElement {
   }
   { const nb = newsletterBox(app, "Nowe sprawy przychodzą co tydzień. Adres = akta pierwszego dnia."); if (nb) sec.append(nb); }
 
-  sec.append(h("p", { class: "faint", style: "margin-top:1.2rem" }, h("a", { href: "#/zlecenie" }, "Pismo komisarza (zlecenie) do ponownego przeczytania"), " · ", h("a", { href: "#/paszport" }, "Paszport bram do druku"), app.state.testMode ? h("span", {}, " · ", h("a", { href: import.meta.env.BASE_URL + "regulamin/", target: "_blank" }, "Regulamin konkursu (wersja robocza, przed prawnikiem)"), " · ", h("a", { href: "#/sprostowanie" }, "Sprostowanie (szkic, tryb biegłego)")) : null)); // publicznie dopiero po opinii prawnika
+  sec.append(h("p", { class: "faint", style: "margin-top:1.2rem" }, h("a", { href: "#/zlecenie" }, "Pismo komisarza (zlecenie) do ponownego przeczytania"), " · ", h("a", { href: "#/paszport" }, "Paszport bram do druku"), app.state.testMode ? h("span", {}, " · ", h("a", { href: import.meta.env.BASE_URL + "regulamin/", target: "_blank" }, "Regulamin konkursu (wersja robocza, przed prawnikiem)"), " · ", h("a", { href: "#/sprostowanie" }, "Sprostowanie (szkic, tryb biegłego)"), " · ", h("a", { href: "#/seria/pochodnia" }, "Akta ze źródeł: odcinek próbny")) : null)); // publicznie dopiero po opinii prawnika
   sec.append(h("p", { class: "faint build" }, `wersja ${__BUILD__}`));
   sec.append(h("p", { class: "faint", style: "margin-top:2rem" }, h("a", { href: "#/ustawienia" }, "Ustawienia: światło, forma, narzędzia, zaczęcie od nowa →")));
   return sec;

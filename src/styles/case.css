@@ -144,3 +144,15 @@ input[type="color"] { width: 44px; height: 44px; border: 1px solid var(--line); 
 .doc.letter-card .reply { font-size: 1rem; }
 @media (prefers-reduced-motion: reduce) { .doc { transform: none !important; } }
 .doc-nav button.locked { opacity: 0.45; border-style: dashed; }
+
+/* Seria ze źródeł: stopka mówi, czy kartka jest cytatem, czy rekonstrukcją redakcji. Czytelna, bo to ona niesie uczciwość serii. */
+.doc .basis { margin-top: 0.9rem; padding-top: 0.5rem; border-top: 1px dotted rgba(60,40,20,0.35); font-size: 0.74rem; line-height: 1.4; color: #5a4a32; }
+.doc .basis.zrodlo { border-top-style: solid; }
+.doc.cytat { border-left: 3px solid #5a4a32; font-style: italic; }
+.doc.cytat .basis, .doc.cytat h4 { font-style: normal; }
+.seria .doc { scroll-margin-top: 4.5rem; }
+.szuflady { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.szuflady button { min-height: 44px; padding: 0.4rem 0.3rem; font-size: 0.86rem; }
+.szuflady button[aria-pressed="true"] { border-color: var(--sand); color: var(--sand); }
+.szuflady button:disabled { opacity: 0.6; }
+.szuflady button:disabled[aria-pressed="true"] { opacity: 1; }
