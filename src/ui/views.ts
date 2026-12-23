@@ -72,7 +72,7 @@ export function viewIntro(app: App): HTMLElement {
     h("p", {}, `Nikt w mieście nie ma ${addr(app, "Pani", "Pana")} kwalifikacji.`),
     h("p", {}, "Z poważaniem,"),
     h("p", {}, "kom. Zieliński"),
-    h("div", { class: "footer" }, "Przekazano przez: Program edukacyjny „Sandomierz Pod Spodem”. Partner: Fundacja Sandomierska Memoria."));
+    h("div", { class: "footer" }, `Przekazano przez: Program edukacyjny „Sandomierz Pod Spodem”. Partner: Fundacja ${app.cfg.fundacjaNazwa}.`));
   return h("section", { class: "intro fade-in" },
     dateline(),
     h("h1", {}, "Akta Lessu"),
@@ -126,7 +126,7 @@ export function viewMap(app: App): HTMLElement {
       h("span", { class: "t" }, g.name, h("small", {}, st === "locked" ? (c?.title ?? "") : `${g.element}${c && c.title.toLowerCase() !== g.element ? " · " + c.title : ""}`)),
       h("span", { class: "s" }, st === "locked" && c ? lockedWhy(app, c) : st === "solved" && app.awaitingGesture(g.n) ? "czeka na gest" : statusLabel(st) + (app.state.metSilent && app.isSilentFor(g.n) && st !== "locked" ? " · milczy" : ""))));
   }
-  sec.append(app.state.sawFooter ? h("h3", {}, "Rejestr statusów — ", h("a", { href: import.meta.env.BASE_URL + "fundacja/", style: "color:var(--blood)" }, "Fundacja Sandomierska Memoria")) : h("h3", {}, "Rejestr statusów"), list);
+  sec.append(app.state.sawFooter ? h("h3", {}, "Rejestr statusów — ", h("a", { href: import.meta.env.BASE_URL + "fundacja/", style: "color:var(--blood)" }, `Fundacja ${app.cfg.fundacjaNazwa}`)) : h("h3", {}, "Rejestr statusów"), list);
   sec.append(dailyBox(app));
   if (app.state.solvedCases.length >= 3) { const nb = newsletterBox(app, "Trzy bramy za tobą. Kolejne akta przyjdą w terminie z kalendarza; jeśli zostawisz adres, dostaniesz je pierwszego dnia, razem z dokumentem, którego nie ma na stronie."); if (nb) sec.append(nb); }
   // Między sprawami zostają tylko rozmowy. Gesty bram są pod rozwiązaniem bramy; apokryfy w zeszycie; laboratorium poza grą.
@@ -521,7 +521,7 @@ export function viewCase(app: App, c: CaseData, sec: HTMLElement): HTMLElement {
   /** Jedyna decyzja, która jest całą puentą: wpisać siódmą pozycję do rejestru Fundacji, czy zostawić pustą. */
   function renderRegister() {
     const p = c.pair!;
-    const reg = h("article", { class: "doc mono" }, h("h4", {}, "Rejestr statusów"), h("div", { class: "src" }, "Fundacja Sandomierska Memoria. Do uzupełnienia przez biegłego."));
+    const reg = h("article", { class: "doc mono" }, h("h4", {}, "Rejestr statusów"), h("div", { class: "src" }, `Fundacja ${app.cfg.fundacjaNazwa}. Do uzupełnienia przez biegłego.`));
     for (const line of p.register.split("\n")) reg.append(h("p", {}, line.startsWith("1.") && app.state.unstableGates.includes(1) ? "1. Punkt 1, Brama Pierwsza (Wzg. Żmigrodzkie): otwarty przez biegłego (niestabilny)" : line));
     const yes = h("button", {}, p.yes);
     const no = h("button", { class: "primary" }, p.no);

@@ -19,6 +19,8 @@
     "url": "https://dvan08585.github.io/akta-lessu-platforma/",
     "hashtag": "#AktaLessu"
   },
+  "fundacjaNazwa": "Sandomierska Memoria",
+  "fundacjaNote": "Nazwa własna fikcyjnej fundacji (po słowie Fundacja, które się odmienia). Zmiana: node scripts/nazwa-fundacji.mjs \"Nowa Nazwa\" --zapisz. Test pilnuje, żeby w treści nie została stara.",
   "footer": "Program edukacyjny „Sandomierz Pod Spodem”. Partner: Fundacja Sandomierska Memoria. Kopia dla biegłego.",
   "bookUrl": "",
   "releases": {

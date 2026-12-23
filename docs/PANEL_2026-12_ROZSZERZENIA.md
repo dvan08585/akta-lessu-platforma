@@ -126,7 +126,17 @@ Skala pieniędzy bez złudzeń: panel D szacuje 15 do 35 tys. zł rocznie w 2028
 
 ## 8. Decyzje dla autora
 
-1. **Nazwa fundacji z powieści.** Zostaje „Fundacja Sandomierska Memoria” czy zmieniamy tak, żeby nie różniła się jednym słowem od prawdziwej? Prawdziwa zajmuje się rynkiem pracy, nie dziedzictwem, więc pomyłka co do działalności jest mało prawdopodobna. Ale jej fundator (Pilkington) jest zarazem darczyńcą wystawy w Podziemnej Trasie, a nasza fundacja jest w powieści czarnym charakterem związanym z podziemiami. W grze nazwa występuje w sześciu plikach; zmiana to kwadrans pracy AI, w powieści to decyzja autorska. Rekomendacja: zmienić przed wysyłką rękopisu.
+1. **Nazwa fundacji z powieści.** Zostaje „Fundacja Sandomierska Memoria” czy zmieniamy tak, żeby nie różniła się jednym słowem od prawdziwej? Prawdziwa zajmuje się rynkiem pracy, nie dziedzictwem, więc pomyłka co do działalności jest mało prawdopodobna. Ale jej fundator (Pilkington) jest zarazem darczyńcą wystawy w Podziemnej Trasie, a nasza fundacja jest w powieści czarnym charakterem związanym z podziemiami. W powieści to decyzja autorska. Rekomendacja: zmienić przed wysyłką rękopisu.
+
+   W grze zmiana jest od 24 XII jednym poleceniem: `node scripts/nazwa-fundacji.mjs "Nowa Nazwa" --zapisz` (bez `--zapisz` pokazuje podgląd; dziś to 18 miejsc w siedmiu plikach, łącznie ze sprawą 7). Nazwa własna siedzi w `config.fundacjaNazwa`, a test pilnuje, żeby w treści nie została stara.
+
+   Propozycje do wyboru, wszystkie z zachowaniem słowa „Memoria”, na którym stoi spółka „Memoria Nieruchomości” i podpis „S.”:
+   - Fundacja **Memoria Lessu**
+   - Fundacja **Lessowa Memoria**
+   - Fundacja **Memoria Siedmiu Wzgórz**
+   - Fundacja **Pamięć Lessu** (wtedy spółka też zmienia nazwę: opcja `--spolka`)
+
+   Żadnej z nich wyszukiwarka nie znalazła w rejestrach, co jest słabym dowodem; przed decyzją sprawdzić w wyszukiwarce KRS. Istnieją prawdziwe fundacje „Memoria Mundi”, „Pro Memoria” i „Memoria et Veritatis”, więc samo „Memoria” jest wzorem popularnym, ale nie cudzym.
 2. **Seria ze źródeł pod osobną nazwą:** tak czy nie, i czy „Woda” ma być pierwsza.
 3. **Rędzio i Śmielak:** sojusz czy dystans. Rekomendacja: sojusz, po akcie III.
 

@@ -266,3 +266,21 @@ describe("list komisarza z cytatem", () => {
     expect(swaps[0][0]).toBe("od spodu"); expect(swaps[0][1]).toBe("od góry");
   });
 });
+
+// Nazwa fikcyjnej fundacji: jedno źródło (config.fundacjaNazwa). Zmiana: scripts/nazwa-fundacji.mjs.
+import cfgJson from "../src/content/config.json";
+describe("nazwa fundacji", () => {
+  const raw = (g: Record<string, unknown>) => Object.entries(g) as [string, string][];
+  const code = raw(import.meta.glob(["../src/ui/*.ts", "../src/engine/*.ts", "../src/app.ts", "../src/main.ts"], { query: "?raw", import: "default", eager: true }));
+  const content = raw(import.meta.glob(["../src/content/**/*.json", "../public/fundacja/*.html", "../public/live/rejestr.json"], { query: "?raw", import: "default", eager: true }));
+  const name = (cfgJson as { fundacjaNazwa: string }).fundacjaNazwa;
+  it("w kodzie widoków nie jest wpisana na sztywno", () => {
+    expect(code.length).toBeGreaterThan(10);
+    for (const [p, text] of code) expect(text.includes(name), p).toBe(false);
+  });
+  it("w treści każde „Fundacja + Nazwa Własna” to nazwa z konfiguracji", () => {
+    const re = /Fundacj[a-ząćęłńóśźż]+ ((?:[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+ ?){2,3})/g; let seen = 0;
+    for (const [p, text] of content) for (const m of text.matchAll(re)) { seen++; expect(m[1].trim().startsWith(name), `${p}: „${m[0]}”`).toBe(true); }
+    expect(seen).toBeGreaterThan(10);
+  });
+});
