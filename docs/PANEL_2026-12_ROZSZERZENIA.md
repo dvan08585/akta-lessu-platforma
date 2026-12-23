@@ -13,7 +13,8 @@ Cztery raporty źródłowe leżą w `docs/panel-2026-12/`:
 
 - Zespoły pracowały na wycinkach z wyników wyszukiwania. Stron lokalnych mediów (Radio Kielce, portal miasta) nie dało się z tej sesji otworzyć, więc każde „zweryfikowane” w raportach znaczy „widziałem tytuł i wycinek”, nie „przeczytałem artykuł”.
 - „Nie znaleziono” jest słabym dowodem: wyszukiwarka słabo widzi Facebooka, a tam żyje większość lokalnej oferty.
-- Trzy rzeczy sprawdziłem sam drugim wyszukiwaniem: powieść Rędzia, serię Śmielaka i wpis Fundacji Sandomierskiej w KRS. Wszystkie trzy istnieją. Reszta czeka na telefon albo wizytę.
+- Trzy rzeczy sprawdziłem sam drugim wyszukiwaniem: powieść Rędzia, serię Śmielaka i wpis Fundacji Sandomierskiej w KRS. Wszystkie trzy istnieją.
+- Tego samego dnia autor otworzył sesji dostęp do 28 hostów i część ustaleń dało się sprawdzić na pełnych stronach. **Wynik jest w sekcji 11 i w kilku miejscach poprawia raporty zespołów**; tam, gdzie sekcja 11 mówi co innego niż raport, obowiązuje sekcja 11.
 - Przepisy i progi podatkowe w raporcie D są w części z pamięci. Przed jakąkolwiek umową potwierdzić u księgowego.
 
 ## 1. Odpowiedź w pięciu zdaniach
@@ -32,10 +33,10 @@ Te ustalenia poprawiają raport listopadowy (`panel-2026-11/05-rynek-polska-sand
 - **Kryminalna gra miejska już była.** „Sandomierz Crime Story” policji dla ponad 150 uczniów, jednorazowo. To dowód popytu szkolnego i powód, żeby unikać nazw z „Crime Story”.
 - **Miasto nie zrobiło nic z „Ziarna prawdy”.** Nie ma trasy, mapy ani tablicy. Prawdopodobny powód: oś powieści to obraz z legendą o mordzie rytualnym.
 - **„Szlak Ojca Mateusza” nie istnieje jako produkt.** Jest prywatna wystawa figur, wycieczka PTTK i rower.
-- **Nie znaleziono:** escape roomu, zwiedzania nocnego, polskiego spaceru audio, gry planszowej o mieście, podcastu ani pitawalu. Jedyny spacer audio jest po angielsku.
+- **Nie znaleziono:** escape roomu, polskiego spaceru audio, gry planszowej o mieście, podcastu ani pitawalu. Jedyny spacer audio jest po angielsku. Zwiedzanie nocne i gra miejska na zamówienie **istnieją** (poprawka w sekcji 11).
 - **Muzeum Zamkowe się przebudowuje** (projekt „Zamek otwarty”, druga siedziba ze studiem podcastowym, nowy dyrektor od maja 2026). Dziedziniec, czyli nasza brama 4, może być placem budowy. Zapytać przed Playtestem 2.
 - **SCK zapowiada nową atrakcję w podziemiach.** Zapytać, zanim zaproponujemy tam ciemność.
-- **Kolizja nazwy.** W KRS figuruje prawdziwa Fundacja Sandomierska (KRS 0000041296, założona w 1994 r., fundatorem jest Pilkington Polska). Nasz antagonista nazywa się „Fundacja Sandomierska Memoria”. Decyzja w sekcji 8.
+- **Kolizja nazwy.** W KRS figuruje prawdziwa Fundacja Sandomierska (KRS 0000041296). Nasz antagonista nazywa się „Fundacja Sandomierska Memoria”. Szczegóły z urzędowego odpisu w sekcji 11, decyzja w sekcji 8.
 
 ## 3. Trzy rzeczy warte zrobienia
 
@@ -52,7 +53,7 @@ Pięć spraw na start, w kolejności panelu C:
 
 | Nr | Sprawa | Miejsce | Co gracz ustala |
 |---|---|---|---|
-| 1 | Miasto, które się zapadało (lata 60. i 70.) | Podziemna Trasa, ul. Browarna | przyczynę: woda z sieci, nie „lochy Haliny” |
+| 1 | Miasto, które się zapadało (lata 60. i 70.) | Podziemna Trasa, ul. Browarna | przyczynę: woda w lessie, nie „lochy Haliny”; udział nieszczelnych sieci do potwierdzenia (sekcja 11) |
 | 2 | Szachy sandomierskie | Zamek, św. Jakub | materiał figur (świeże badania) i to, czego o warsztacie nie wiemy |
 | 3 | Wysadzenie zamku, 1656 | Zamek | datę, przez dwa style kalendarza |
 | 4 | „Pochodnia z piramid” | Dom Długosza | czym przedmiot jest naprawdę |
@@ -112,7 +113,7 @@ Rozstrzygam po stronie czerwonego zespołu, z jedną poprawką. Jego rachunek li
 
 | Kiedy | Co | Czas autora |
 |---|---|---|
-| styczeń 2027 | odpis KRS Fundacji Sandomierskiej i decyzja o nazwie; sprawdzenie znaków w UPRP; jeden telefon do operatora Trasy z pytaniem o świadków lat 60. i o „nową atrakcję” | około 4 h |
+| styczeń 2027 | decyzja o nazwie fundacji (odpis KRS już jest, sekcja 11); sprawdzenie znaków w UPRP; jeden telefon do Sandomierskiego Centrum Kultury z pytaniem o świadków lat 60. i o „nową atrakcję” | około 3 h |
 | do końca lutego | akt III, nic więcej | 0 h |
 | 31 III 2027 | punkt decyzyjny. Jest wydawca: sprawa dla przyjezdnych czeka na premierę. Nie ma: uruchomić ją w maju (R1) | do 25 h |
 | wiosna 2027 | nagranie dwóch albo trzech świadków, niezależnie od losu serii | 1 dzień |
@@ -125,7 +126,7 @@ Skala pieniędzy bez złudzeń: panel D szacuje 15 do 35 tys. zł rocznie w 2028
 
 ## 8. Decyzje dla autora
 
-1. **Nazwa fundacji z powieści.** Zostaje „Fundacja Sandomierska Memoria” czy zmieniamy tak, żeby nie różniła się jednym słowem od prawdziwej? W grze nazwa występuje w sześciu plikach; zmiana to kwadrans pracy AI, ale w powieści to decyzja autorska. Rekomendacja: zmienić przed wysyłką rękopisu.
+1. **Nazwa fundacji z powieści.** Zostaje „Fundacja Sandomierska Memoria” czy zmieniamy tak, żeby nie różniła się jednym słowem od prawdziwej? Prawdziwa zajmuje się rynkiem pracy, nie dziedzictwem, więc pomyłka co do działalności jest mało prawdopodobna. Ale jej fundator (Pilkington) jest zarazem darczyńcą wystawy w Podziemnej Trasie, a nasza fundacja jest w powieści czarnym charakterem związanym z podziemiami. W grze nazwa występuje w sześciu plikach; zmiana to kwadrans pracy AI, w powieści to decyzja autorska. Rekomendacja: zmienić przed wysyłką rękopisu.
 2. **Seria ze źródeł pod osobną nazwą:** tak czy nie, i czy „Woda” ma być pierwsza.
 3. **Rędzio i Śmielak:** sojusz czy dystans. Rekomendacja: sojusz, po akcie III.
 
@@ -139,10 +140,47 @@ Skala pieniędzy bez złudzeń: panel D szacuje 15 do 35 tys. zł rocznie w 2028
 
 ## 10. Do sprawdzenia, zanim ktoś się na ten plik powoła
 
-- Kto jest dziś operatorem Podziemnej Trasy i czym jest zapowiadana nowa atrakcja.
-- Czy Rędzio rzeczywiście jest przewodnikiem po Trasie (źródło: jeden opis księgarski).
-- Cele statutowe Fundacji Sandomierskiej (odpis KRS).
+- Czym jest zapowiadana nowa atrakcja w podziemiach (pytanie do SCK).
+- Czy „Rynek 10” to nadal adres wejścia do Trasy (hasło w Wikipedii podaje w treści Rynek 10, w tabeli Rynek 12).
+- Jak dziś układają się stosunki miasta i PTTK (sekcja 11), zanim posadzimy ich przy jednym stole.
 - Terminy i organizatorzy obu festiwali literatury.
 - Okres ograniczenia dostępu do akt sądowych w archiwach państwowych (raport D podaje 70 lat, z pamięci).
 - Limit działalności nierejestrowanej na 2027 r.
-- Pełne teksty źródeł do „Wody”: artykuł w „Przeglądzie Geologicznym”, roczniki „Ochrony Zabytków”, wystawa w Trasie.
+- Pełny tekst artykułu Mularza i Rybickiego („Przegląd Geologiczny” 47/12, 1999, s. 1117 do 1125); strona czasopisma odrzuca automatyczny odczyt, autor otworzy ją w zwykłej przeglądarce.
+- Wystawa „Na ratunek Sandomierzowi” w Trasie: obejrzeć na miejscu, spisać podpisy zdjęć.
+
+## 11. Weryfikacja na pełnych stronach (23 XII 2026, po otwarciu sieci)
+
+Przeczytane w całości: hasło o Trasie w Wikipedii, depesza PAP w dzieje.pl, Radio Leliwa, strony Muzeum Zamkowego, „Świata Ojca Mateusza”, Czarów Naparów, biura przewodnicy.sandomierz.pl, portal sandomierz.travel, urzędowy odpis KRS, opis księgarski z recenzją czytelnika, artykuł Kolano i Cały (AGH, 2011). Nie dały się otworzyć mimo dopuszczenia: radiokielce.pl i rejestr.io (odrzucają automaty), geojournals.pgi.gov.pl (zabezpieczenie przed botami), sandomierskiepodziemia.eu i graalsandomierz.pl (nie odpowiadają). Zabezpieczeń nie obchodziłem.
+
+### Poprawki do raportów
+
+| Raport mówił | Jest naprawdę | Źródło |
+|---|---|---|
+| A: zwiedzania nocnego nie znaleziono | **Istnieje.** Biuro przewodnicy.sandomierz.pl sprzedaje „Nocne zwiedzanie Sandomierza”: około dwóch godzin z licencjonowanym przewodnikiem, starówka, wąwozy, okolice św. Jakuba, legendy; bez wstępów | strona biura |
+| A: jedyną grą miejską była jednorazowa gra policji | To samo biuro ma w stałej ofercie **grę miejską na zamówienie** dla firm, szkół i rodzin: zadania, zagadki, drużyny, punkty | strona biura |
+| A i D: nowy dyrektor Muzeum od maja 2026, nazwisko nieustalone | Dyrektorem jest **Marcin Adamczewski** (strona kontaktowa). Projekt „Zamek otwarty”: 78,86 mln zł, lipiec 2025 do grudnia 2029; teren przy ul. 15 Sierpnia przekazany wykonawcy 2 IV 2026. Zamek działa, bilet na wystawy czasowe 15 zł | zamek-sandomierz.pl |
+| A: Muzeum bez gier | Muzeum ma w dziale edukacji zakładkę „Questy / gry muzealne” (treści strony nie udało się odczytać) | zamek-sandomierz.pl |
+| A: godzin i cen „Świata Ojca Mateusza” nie potwierdzono | Rynek 5, codziennie 10 do 18, bilet 25 zł, ulgowy 23 zł, łączony z Czarami Naparami 38 zł. Ten sam właściciel prowadzi obie wystawy, wypożyczalnię rowerów i łodzi oraz sklep z „oficjalnymi gadżetami” | swiatojcamateusza.pl |
+| (nikt nie zauważył) | Czary Napary reklamują zagadkę „Tajemnicze śmierci w klasztorze”: jedno pytanie o truciznę z odpowiedzią w sali wystawy. To chwyt promocyjny, nie gra, ale pokazuje, że właściciel myśli zagadką | czarynapary.pl |
+| A: operator Trasy do ustalenia | **Sandomierskie Centrum Kultury.** Miasto przejęło Trasę w 2013 r. od PTTK po wyroku sądu i egzekucji komorniczej; PTTK prowadziło ją od 1976 r. i przy wyprowadzce zdemontowało oświetlenie | PAP w dzieje.pl |
+| C: Rędzio przewodnikiem po Trasie (z opisu) | Potwierdza to recenzja czytelnika: urodzony w Stalowej Woli, absolwent AGH, pracuje w sądzie, przewodnik po Trasie. Ofiarą w powieści jest przewodniczka po Trasie | taniaksiazka.pl |
+| D: czym zajmuje się Fundacja Sandomierska, nie wiadomo | Cele statutowe: miejsca pracy dla bezrobotnych, zwłaszcza byłych pracowników huty szkła i Pilkingtona, szkolenia, pożyczki, aktywizacja osób z niepełnosprawnościami. W KRS od 12 IX 2001, nadzór ministra pracy, bez statusu OPP | api-krs.ms.gov.pl |
+
+### Co to zmienia
+
+1. **Luka numer 1 panelu A („wieczorny spacer z aktami”) nie jest luką, tylko partnerem.** Nocny spacer już jest i się sprzedaje. Nie robimy konkurencyjnego; proponujemy biuru jedną sprawę jako dodatek do jego trasy. To samo dotyczy gry miejskiej: ich jest na zamówienie, zespołowa i na punkty; nasza jest samodzielna, z dokumentów i bez punktów.
+2. **PTTK i miasto mają za sobą proces o Trasę.** W naszych dokumentach PTTK i SCK występują obok siebie jako partnerzy. Zanim autor zaprosi obie strony do jednego przedsięwzięcia, powinien wiedzieć, jak dziś ze sobą rozmawiają.
+3. **Źródła do „Wody” są cieńsze, niż podał panel C.** Dwa z cytowanych adresów okazały się fałszywymi trafieniami: artykuł z „Ochrony Zabytków” 1979 dotyczy uchwały Rady Ministrów o użytkowaniu zabytków, a artykuł Mikosia z AGH dotyczy podziemi Przemyśla. Trzeci adres („Ochrona Zabytków” 1974) nie istnieje. Panel uczciwie zaznaczył, że tytuły są do odczytania; teraz są odczytane.
+4. **Co o „Wodzie” jest potwierdzone:**
+   - program ratowania Starego Miasta opracował zespół AGH w 1963 r., prace górnicze od 1964 r. prowadziło Przedsiębiorstwo Robót Górniczych w Bytomiu, trasę otwarto w 1977 r.; 34 pomieszczenia, 470 m, 4 do 12 m pod ziemią, piwnice kupieckie z XIV i XV w. (Wikipedia, do sprawdzenia w źródłach pierwotnych);
+   - wystawa „Na ratunek Sandomierzowi” (SCK, od 1 III 2024) pokazuje osuwiska i ratowanie miasta; zdjęcia pochodzą z Muzeum Zamkowego, Fundacji Archeologii Fotografii, Śląskiej Biblioteki Cyfrowej oraz zbiorów prywatnych dwóch osób wymienionych z nazwiska (Radio Leliwa);
+   - Kolano i Cała (AGH, 2011): zapadliska, uszkodzenia budynków, częste awarie sieci wodociągowej i kanalizacyjnej oraz osuwiska tłumaczy się skłonnością lessu do zmian struktury pod wpływem wody;
+   - burmistrz udostępnił badaczom dokumentacje W. Orłowskiego: zabezpieczenie osuwiska (1967), opinie geotechniczne dla Ratusza, budynku Rynek 10 i budynków Rynek 24 do 26 (1969). To są gotowe dokumenty do odcinka i leżą w urzędzie.
+5. **Czego o „Wodzie” nie wolno jeszcze twierdzić:** że przyczyną była woda „z nieszczelnych rur”. Źródło, które przeczytałem, wymienia awarie sieci obok zapadlisk jako skutek tego samego podłoża, a streszczenie artykułu z 1999 r. mówi o sezonowych i wieloletnich zmianach wilgotności lessu. Kierunek przyczynowy rozstrzygnie pełny tekst Mularza i Rybickiego. Jeżeli nie rozstrzygnie, odcinek dostaje lukę z poprawnym słowem „nierozstrzygnięte”, zgodnie z zasadą serii.
+6. **Pilkington pojawia się dwa razy:** jako fundator prawdziwej Fundacji Sandomierskiej i jako darczyńca szklanych tablic wystawy w Trasie. To wzmacnia rekomendację zmiany nazwy fikcyjnej fundacji.
+
+### Stan naszej gry (pierwszy raz widziany z zewnątrz)
+
+- Strona na GitHub Pages odpowiada; jej znacznik budowy powstał 24 sekundy po ostatnim commicie, więc wdrożenie jest aktualne.
+- Serwer odpowiada na `/stats` i `/rejestr`. Zwraca pola `rites`, `pwa` i `readingsBack`, co znaczy, że wdrożona jest ostatnia wersja Workera. Liczniki: 3 biegłych, po jednym wyborze w rozmowie z Wandą i w liście z cytatem, rejestr dnia nieaktywny.

@@ -1,5 +1,7 @@
 # C. Materiał na śledztwa „z innej beczki”: sandomierskie sprawy prawdziwe
 
+> **Errata 23 XII 2026.** Część ustaleń tego raportu sprawdzono później na pełnych stronach. Poprawki są w `docs/PANEL_2026-12_ROZSZERZENIA.md`, sekcja 11; w razie rozbieżności obowiązuje tamten plik.
+
 Stan: 23 grudnia 2026. Skład panelu: historyk-regionalista ziemi sandomierskiej, autor kryminałów retro i true crime historycznego, etyk pamięci (historia żydowska, wojna, Kościół), dramaturg. Przeczytane: `docs/panel-2026-11/06-nauka.md` (sekcje 4 i 5), `docs/panel-2026-11/04-rytual-i-wspolnota.md` (sekcje 7 i 12), `docs/ARCHITEKTURA.md` (Ustalenie biegłego). Tamtych ustaleń nie powtarzamy; tu jest tylko to, czego tam nie ma.
 
 ## 0. Jak czytać ten plik

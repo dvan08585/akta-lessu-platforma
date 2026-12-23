@@ -1,5 +1,7 @@
 # Panel A (23 XII 2026): co w Sandomierzu już jest, co o nim napisano i gdzie są luki
 
+> **Errata 23 XII 2026.** Część ustaleń tego raportu sprawdzono później na pełnych stronach. Poprawki są w `docs/PANEL_2026-12_ROZSZERZENIA.md`, sekcja 11; w razie rozbieżności obowiązuje tamten plik.
+
 Trzy głosy: turystyka kulturowa małych miast, regionalista Sandomierza, rynek kryminału. Dokument dopowiada do `docs/PANEL_2026-11_SYNTEZA.md`, `panel-2026-11/05` (b, c), `panel-2026-11/07` (c, e, i) i `MASTERPLAN.md` sekcja 6. Tego, co tam stoi (efekt „Ojca Mateusza” w liczbach, Święto Młodego Wina, Festiwal Krzemienia, uchwała krajobrazowa, geocaching, quest Muzeum Zamkowego, lista 15 adresów), tu nie powtarzam.
 
 ## 0. Jak czytać i co się nie udało

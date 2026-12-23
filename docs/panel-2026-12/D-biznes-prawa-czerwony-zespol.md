@@ -1,5 +1,7 @@
 # Panel D (23 XII 2026): rozszerzenia. Czy i jak, żeby nie zabić powieści i nie zbankrutować
 
+> **Errata 23 XII 2026.** Część ustaleń tego raportu sprawdzono później na pełnych stronach. Poprawki są w `docs/PANEL_2026-12_ROZSZERZENIA.md`, sekcja 11; w razie rozbieżności obowiązuje tamten plik.
+
 Skład: producent kreatywny małych projektów kultury (jedna osoba plus AI), prawnik własności intelektualnej i prawa prasowego, ekonomista turystyki, czerwony zespół. Pytanie autora: „stworzyć z tego coś, czego jeszcze nie ma w Sandomierzu”, „coś podobnego, ale z innej beczki, na podstawie sandomierskich kryminałów czy innych rzeczy”. Zespoły A, B, C zbierają luki, formaty i materiał. Ten dokument odpowiada tylko na jedno: czy to robić, kiedy, w jakiej formie prawnej i za czyje pieniądze.
 
 ## Jak czytać oznaczenia
