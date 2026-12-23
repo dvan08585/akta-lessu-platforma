@@ -142,11 +142,13 @@ Skala pieniędzy bez złudzeń: panel D szacuje 15 do 35 tys. zł rocznie w 2028
 
 ## 9. Co AI może przygotować bez godzin autora
 
-1. Tryb dwóch stopek w silniku i test spójności, który go pilnuje.
-2. Pulę kodów jednorazowych na Workerze dla sprawy dla przyjezdnych.
-3. Szkic „Sprostowania biegłego” na podstawie `panel-2026-11/06-nauka.md`.
-4. Szkic odcinka „Pochodnia z piramid” jako próbę silnika poza powieścią, oznaczony jako niesprawdzony do czasu lektury źródeł.
-5. Jednostronicowe pisma: do operatora Trasy i do dwóch autorów.
+Stan na 24 XII 2026: wszystkie pięć zrobione, wszystko wyłączone albo schowane w trybie biegłego do decyzji autora.
+
+1. Tryb dwóch stopek w silniku i test spójności, który go pilnuje. **Zrobione:** `src/engine/seria.ts`.
+2. Pula kodów jednorazowych na Workerze dla sprawy dla przyjezdnych. **Zrobione, wyłączone:** `backend/src/goscie.ts`, `docs/BACKEND.md`; wymaga wdrożenia serwera przez autora.
+3. Szkic „Sprostowania biegłego”. **Zrobione:** `#/sprostowanie` w trybie biegłego.
+4. Odcinek „Pochodnia z piramid” jako próba silnika poza powieścią. **Zrobione:** `#/seria/pochodnia` w trybie biegłego, z listą czterech rzeczy do wykonania przed pokazaniem komukolwiek.
+5. Jednostronicowe pisma: do operatora Trasy, do biura przewodników i do dwóch autorów. **Zrobione:** `content-prywatne/PISMA_SZKICE.md` (poza repozytorium, bo jest publiczne).
 
 ## 10. Do sprawdzenia, zanim ktoś się na ten plik powoła
 

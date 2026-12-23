@@ -181,3 +181,39 @@ A1 i A2 w całości; A28; Playtest 1; B30 i B31; B32–B35, B38–B40; C57, C59,
 
 ## Czego nie ma na liście celowo (czerwony zespół)
 Stała instalacja lub lokal, aplikacja natywna, migotanie ekranu, wolny tekst graczy przypięty do miejsc, punkty i rankingi, ósmy gest, skrzynki geocaching i wpisy OSM pod marką gry, „pierwsza w Polsce”, nagrody „dla pierwszych siedmiu”, cokolwiek na elewacjach, nikt pod ziemię poza trasą, obietnice „niepodrabialnego” dzwonu albo zawieszki.
+
+## Dopisek z 24 XII 2026: co doszło po panelu rozszerzeń i co jest zaparkowane
+
+Tło: `docs/PANEL_2026-12_ROZSZERZENIA.md` (synteza, sekcja 11 z weryfikacją) i `docs/panel-2026-12/E-weryfikacja-zrodel.md`.
+
+### Gotowe i wyłączone (gracz tego nie widzi)
+| Co | Gdzie | Co to włącza |
+|---|---|---|
+| „Sprostowanie”: co w aktach ze źródeł, co z tradycji, co zmyślone | `#/sprostowanie`, tylko tryb biegłego | Twoja akceptacja tekstu i lektura historyka; potem podpiąć po finale |
+| Odcinek próbny serii ze źródeł, „Pochodnia z piramid” | `#/seria/pochodnia`, tylko tryb biegłego | cztery punkty z końca odcinka (oryginał artykułu, karta inwentarzowa, zgoda muzeum, historyk) |
+| Kody gościa (sprawa dla przyjezdnych) | `config.guest.enabled: false` | `npx wrangler deploy`, pula kodów, zmiana flagi (docs/BACKEND.md) |
+| Zerowanie liczników społeczności | `DELETE /stats` z hasłem | `npx wrangler deploy` |
+| Zmiana nazwy fikcyjnej fundacji jednym poleceniem | `scripts/nazwa-fundacji.mjs` | Twoja decyzja o nazwie |
+
+### A. Tylko Ty: nowe decyzje
+91. **Nazwa fikcyjnej fundacji** (M przed pierwszym listem do instytucji i przed wysyłką rękopisu). Prawdziwa Fundacja Sandomierska istnieje. Propozycje i polecenie: synteza panelu, sekcja o decyzjach autora.
+92. **Seria ze źródeł pod osobną nazwą**: tak albo nie (P). Jeśli tak, przejść odcinek próbny w trybie biegłego i powiedzieć, czy „trzy szuflady” to dobra forma.
+93. **Sojusz „Sandomierz kryminalny”** z dwoma autorami: tak albo nie (m, po akcie III). Szkice listów: `content-prywatne/PISMA_SZKICE.md`.
+94. **Kody gościa**: czy sprawa 1 ma być dostępna bez książki, komu i za ile (P, razem z A24). Punkt decyzyjny 31 III 2027.
+95. **Kopia plików prywatnych** (M, dziś): `content-prywatne/` i `codes.local.json` istnieją tylko w sesji i w paczce zip, którą dostałeś. Zalecane: prywatne repozytorium tylko na ten folder.
+
+### D. Serwery: nowe
+96. `cd backend && npx wrangler deploy` po zmianach z 24 XII (pula kodów gościa, zerowanie liczników). Do tego czasu serwer działa po staremu i nic się nie psuje.
+97. **Przed premierą wyzerować liczniki** (`DELETE /stats`): zbierają także próby w trybie biegłego. Razem z usunięciem kodów testowych i opróżnieniem `public/live/klucze.json` to trzy rzeczy do zrobienia tuż przed premierą.
+
+### Zaparkowane, z datą przeglądu
+| Co | Dlaczego czeka | Przegląd |
+|---|---|---|
+| Seria ze źródeł poza odcinkiem próbnym (szachy, „Woda”, zamek 1656, korona 1910) | rok 2027 jest rokiem powieści; trzy z pięciu tematów wymagają lektury źródeł, do których nie było dostępu | **1 IV 2027** |
+| Sprawa dla przyjezdnych jako produkt (cena, kartki, punkty sprzedaży) | zależy od decyzji o wydawcy 31 III 2027 | **1 IV 2027** |
+| Dwanaście minut lektury w kolejce do Trasy | wymaga zgody operatora; najpierw rozmowa o świadkach | **1 IV 2027** |
+| Mapa „Sandomierz kryminalny” | listy dopiero po akcie III | **1 IV 2027** |
+| Licencja silnika dla innego miasta, grant, znak towarowy | sens dopiero po premierze i liczbach | **2 I 2028** |
+
+### Czego nadal nie robimy (dopisane przez panel rozszerzeń)
+Nie piszemy „pierwszy thriller o podziemiach Sandomierza”. Nie używamy postaci ani tytułów cudzych kryminałów i seriali. Nie używamy herbu ani logo miasta. Nie robimy zagadek z oskarżeń o mord rytualny, z getta 1942 ani z powodzi 2010. Nie prowadzimy trasy pod chór katedry. Nie stawiamy pieczęci w Archiwum Państwowym. Nie obchodzimy zabezpieczeń cudzych stron przy zbieraniu źródeł.
