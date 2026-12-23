@@ -1,4 +1,5 @@
 import type { CaseData, Chapter, GateStatus, MapData, SaveState } from "./engine/types";
+import type { GuestConfig } from "./engine/gosc";
 import { isChapterUnlocked, nextLockedChapter, placeFromUrl, isReleased, type TimeConfig } from "./engine/unlock";
 import { load, save, touchStreak } from "./engine/state";
 import mapJson from "./content/map.json";
@@ -21,7 +22,7 @@ import { unseal, sealKeyFromCode } from "./engine/seal";
 import type { Mikro } from "./engine/daily";
 import { silentHills } from "./engine/pair";
 
-export interface Config extends TimeConfig { testCodeHash?: string; doneCodeHash?: string; backendUrl: string; title: string; share: { url: string; hashtag: string }; footer: string; fundacjaNazwa: string; bookUrl: string; newsletter: { action: string; fieldName: string; method: string }; analyticsDomain: string }
+export interface Config extends TimeConfig { testCodeHash?: string; doneCodeHash?: string; backendUrl: string; title: string; share: { url: string; hashtag: string }; footer: string; fundacjaNazwa: string; guest?: GuestConfig; bookUrl: string; newsletter: { action: string; fieldName: string; method: string }; analyticsDomain: string }
 export type Reward = { title: string; note: string; paragraphs: string[] };
 
 export class App {

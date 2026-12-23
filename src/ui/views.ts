@@ -1,4 +1,5 @@
 import { h, go, toast, back, next, arrow, isIOS, isStandalone } from "./dom";
+import { looksLikeGuestCode, redeemGuest } from "../engine/gosc";
 import { renderMap, statusLabel } from "./map";
 import { interludesFor } from "./interludes";
 import { icon, flint, flintSeed, seal } from "./icons";
@@ -633,6 +634,14 @@ export function viewAkta(app: App): HTMLElement {
     }
     let hit: number | null = null;
     for (const ch of app.chapters) if (ch.codeHash && (await codeMatches(val, ch.codeHash))) { hit = ch.n; break; }
+    if (hit === null && app.cfg.guest?.enabled && looksLikeGuestCode(val)) {
+      const r = await redeemGuest(app.cfg.backendUrl, app.state, val);
+      if (r !== "ok") { toast(r === "used" ? "Ten kod otworzył już akta na innym urządzeniu." : r === "busy" ? "Za dużo prób naraz. Spróbuj za godzinę." : r === "offline" ? "Nie mogę sprawdzić kodu. Potrzebna sieć." : "Zawieszka zimna. To nie ten kod."); return; }
+      for (const n of app.cfg.guest.unlockChapters) if (!app.state.unlockedChapters.includes(n)) app.state.unlockedChapters.push(n);
+      save(app.state); app.addNote("Otwarto akta kodem gościa.", "klucz: kod"); track("code", { guest: 1 });
+      const gc = app.cases.find((x) => app.cfg.guest!.unlockChapters.includes(x.requires.chapter ?? -1));
+      toast(gc ? `Kod gościa przyjęty. Sprawa „${gc.title}” (brama ${gc.gate}) jest otwarta.` : "Kod gościa przyjęty."); input.value = ""; go(gc ? `#/brama/${gc.gate}` : "#/mapa"); return;
+    }
     if (hit === null) { toast("Zawieszka zimna. To nie ten kod."); return; }
     if (!app.state.unlockedChapters.includes(hit)) { app.state.unlockedChapters.push(hit); app.state.chapterCursor = Math.max(app.state.chapterCursor, hit); save(app.state); }
     app.addNote(`Otwarto ${hit === 0 ? "Prolog" : "rozdział " + hit} kodem z książki.`, "klucz: kod"); track("code", { chapter: hit });

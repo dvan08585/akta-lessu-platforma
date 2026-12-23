@@ -22,6 +22,32 @@ Co godzinę inne `lines` (do 24) i `notices` (komunikaty zarządu na stronie Fun
 ## Pokój dwóch telefonów (pięć palców dwojga na dwóch ekranach)
 W obrzędzie bramy 7 gracz tworzy pokój (kod z pięciu znaków) albo wpisuje kod od drugiej osoby. Oba telefony łączą się WebSocketem z `/pokoj/<kod>`; Durable Object `Room` przekazuje wiadomości między dokładnie dwoma gniazdami i nic nie zapisuje. Wysyłane są tylko pozycje palców w ułamkach ekranu, 20 razy na sekundę. Cudze palce rysują się na niebiesko; pięć punktów z obu telefonów razem zalicza obrzęd. Bez `backendUrl` sekcja „Dwa telefony" nie pojawia się.
 
+## Kody gościa (sprawa dla przyjezdnych)
+Jednorazowe kody dla kogoś, kto nie ma książki: hotel, punkt informacji, księgarnia dają kartkę z kodem `XXXX-XXXX`, gracz wpisuje go tam, gdzie kod z rozdziału. **Dziś wyłączone**: w `src/content/config.json` stoi `"guest": { "enabled": false, … }`, więc gra żadnego kodu gościa nawet nie wysyła, a pula na serwerze jest pusta.
+
+Jak to działa: serwer zna tylko skróty kodów. Kod zużywa pierwsze urządzenie, które go poda; to samo urządzenie może go podać ponownie, inne dostaje odmowę. Nic o graczu nie jest zapisywane poza tym samym skrótem ziarna, co przy licznikach.
+
+Włączenie (decyzja autora, w tej kolejności):
+```bash
+cd backend && npx wrangler deploy          # serwer w wersji z pulą kodów
+```
+```bash
+ADMIN_TOKEN=… node scripts/kody-goscia.mjs 50 --wyslij   # losuje 50 kodów, skróty wysyła do puli
+```
+```bash
+ADMIN_TOKEN=… node scripts/kody-goscia.mjs --stan        # ile kodów w puli, ile zużytych
+```
+Kody jawne lądują w `content-prywatne/kody-goscia-<data>.txt` (poza gitem; zrób kopię). Potem w `config.json` zmienić `enabled` na `true` i ustawić `unlockChapters` (dziś `[0]`: Prolog, czyli sprawa 1). Bez `--wyslij` skrypt tylko pokazuje przykładowe kody.
+
+Liczba zużytych kodów to zarazem licznik rozpoczęć dla planu ratunkowego R1 (cel: 300 do 30 IX).
+
+## Zerowanie liczników przed premierą
+Liczniki społeczności zbierają też próby autora i testerów (tryb biegłego wysyła zdarzenia jak każdy gracz). Przed premierą trzeba je wyzerować, inaczej gracze zobaczą cudze próby:
+```bash
+curl -X DELETE "$URL/stats" -H "Authorization: Bearer $ADMIN_TOKEN"
+```
+Znikają liczniki i znaczniki „już policzono”. Zostają: rejestr na żywo i pula kodów gościa. Działa po `npx wrangler deploy` wersji z 24 XII 2026 lub nowszej.
+
 ## Co strona wysyła
 `start` (przyjęcie zlecenia, raz na urządzenie), `pwa` (instalacja jako aplikacja, raz), `solved` i `gesture` z numerem bramy (raz na gracza), `rite` (brama, sekundy obrzędu do 3600, czy „na słowo”, godzina; bez treści), `reading_back` (odczyt odwzajemniony), `seventh_empty` / `seventh_filled`, `reply` i `choice` z identyfikatorem i opcją, `hum` co 30 s podczas sceny nucenia. Identyfikator gracza to skrót ziarna. Nic więcej; żadnych adresów, nazw, pozycji.
 

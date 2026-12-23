@@ -322,3 +322,49 @@ describe("seria ze źródeł", () => {
     for (const w of ["Aneta", "Zieliński", "Sarama", "Memoria", "biegł", "zawieszk", "Lessu", "Ojciec Mateusz", "Ziarno prawdy"]) expect(all.includes(w) && !(w === "biegł" && /trybie biegłego/.test(all) && all.split("biegł").length === 2), w).toBe(false);
   });
 });
+
+// Kody gościa: klient (format, skrót) i pula na serwerze (czysta logika z backend/src/goscie.ts na magazynie w pamięci).
+import { looksLikeGuestCode, guestHash, GUEST_ALPHABET } from "../src/engine/gosc";
+import { addCodes, redeem, poolInfo, MAX_FAILS_PER_HOUR, type Store } from "../backend/src/goscie";
+import chaptersJson from "../src/content/chapters.json";
+describe("kody gościa", () => {
+  const mem = (): Store & { m: Map<string, unknown> } => { const m = new Map<string, unknown>(); return { m, get: async <T,>(k: string) => m.get(k) as T | undefined, put: async (k, v) => { m.set(k, JSON.parse(JSON.stringify(v))); } }; };
+  const A = "a1b2c3d4e5f6", B = "0f0e0d0c0b0a";
+  it("format: osiem znaków z cyfrą; słowa z książki nim nie są", () => {
+    expect(looksLikeGuestCode("abcd-2345")).toBe(true); expect(looksLikeGuestCode("ABCD 2345")).toBe(true);
+    for (const w of ["GOŁĄB", "KRAWĘDŹ", "SIEDMIOBOK", "BIEGŁY", "ABCDEFGH", "ABCD-234", "ABCD-2340", "ABCD-234O"]) expect(looksLikeGuestCode(w), w).toBe(false);
+    expect(GUEST_ALPHABET).not.toMatch(/[01OIQV]/);
+  });
+  it("skrót zgadza się z wektorem kontrolnym skryptu, który kody losuje", async () => {
+    expect(await guestHash("abcd-2345")).toBe("df6e5f01dc569f132bd1706d62402f0c0c4a11ee42f93de50391453c101108ae");
+  });
+  it("jest wyłączone w konfiguracji i otwiera tylko istniejące rozdziały", () => {
+    const g = (cfgJson as unknown as { guest: { enabled: boolean; unlockChapters: number[] } }).guest;
+    expect(g.enabled).toBe(false);
+    for (const n of g.unlockChapters) expect((chaptersJson as { n: number }[]).some((c) => c.n === n)).toBe(true);
+  });
+  it("pusta pula: każdy kod jest nieznany", async () => {
+    const s = mem(); const h = await guestHash("ABCD-2345");
+    expect((await redeem(s, A, h, 1000)).status).toBe(404); expect(await poolInfo(s)).toEqual({ total: 0, used: 0 });
+  });
+  it("kod zużywa pierwsze urządzenie; to samo może wrócić, inne nie", async () => {
+    const s = mem(); const h = await guestHash("ABCD-2345"); const h2 = await guestHash("WXYZ-7892");
+    expect((await addCodes(s, [h, h2, h])).body).toEqual({ total: 2, used: 0, added: 2 });
+    expect((await redeem(s, A, h, 1000)).body).toEqual({ ok: true });
+    expect((await redeem(s, A, h, 2000)).body).toEqual({ ok: true, again: true });
+    expect((await redeem(s, B, h, 3000)).status).toBe(409);
+    expect(await poolInfo(s)).toEqual({ total: 2, used: 1 });
+    expect((await addCodes(s, [h])).body).toMatchObject({ total: 2, used: 1, added: 0 }); // ponowne dopisanie nie odświeża zużytego kodu
+    expect((await redeem(s, B, h, 4000)).status).toBe(409);
+    expect((await redeem(s, B, h2, 5000)).body).toEqual({ ok: true });
+  });
+  it("odrzuca złe wpisy i ma bezpiecznik na zgadywanie", async () => {
+    const s = mem(); const h = await guestHash("ABCD-2345"); await addCodes(s, [h]);
+    expect((await redeem(s, "nie-hex", h, 1)).status).toBe(400); expect((await redeem(s, A, "ABCD2345", 1)).status).toBe(400);
+    expect((await addCodes(s, ["krótki"])).status).toBe(400); expect((await addCodes(s, "x")).status).toBe(400);
+    const wrong = await guestHash("ZZZZ-9999");
+    for (let i = 0; i < MAX_FAILS_PER_HOUR; i++) expect((await redeem(s, A, wrong, 10)).status).toBe(404);
+    expect((await redeem(s, A, h, 20)).status).toBe(429);            // bezpiecznik trzyma także dobre kody
+    expect((await redeem(s, A, h, 20 + 3600001)).body).toEqual({ ok: true }); // po godzinie puszcza
+  });
+});

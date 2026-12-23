@@ -8,8 +8,14 @@
  *   POST /hum     { who }                               nucenie teraz (TTL 90 s); GET /stats zwraca ilu naraz
  *   GET  /rejestr → { active, header, lines, updatedAt }
  *   PUT  /rejestr (Authorization: Bearer ADMIN_TOKEN) { active, header, lines }
+ *   POST /gosc    { who, code }   code = sha256 kodu gościa (hex); 200 ok · 404 nie ma · 409 użyty przez kogoś innego · 429 za dużo prób
+ *   GET  /goscie  (Bearer) → { total, used }
+ *   PUT  /goscie  (Bearer) { add: [sha256, …] } → { total, used, added }
+ *   DELETE /stats (Bearer)  zeruje liczniki społeczności (przed premierą); rejestr i pula kodów gościa zostają
  *   GET  /pokoj/<kod>  (Upgrade: websocket)  pokój dwóch telefonów: każda wiadomość idzie do drugiego gniazda; najwyżej dwa gniazda; nic nie zapisywane
  */
+import { addCodes, poolInfo, redeem, type Store } from "./goscie";
+
 export interface Env { STATS: DurableObjectNamespace; ROOM: DurableObjectNamespace; ALLOWED_ORIGIN: string; ADMIN_TOKEN?: string }
 
 const json = (data: unknown, origin: string, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": origin, "access-control-allow-headers": "content-type, authorization", "access-control-allow-methods": "GET, POST, PUT, OPTIONS", "cache-control": "no-store" } });
@@ -19,7 +25,8 @@ export default {
     const origin = env.ALLOWED_ORIGIN || "*";
     if (req.method === "OPTIONS") return json({}, origin);
     const url = new URL(req.url);
-    if (url.pathname === "/rejestr" && req.method === "PUT") {
+    const admin = (url.pathname === "/rejestr" && req.method === "PUT") || url.pathname === "/goscie" || (url.pathname === "/stats" && req.method === "DELETE");
+    if (admin) {
       const auth = req.headers.get("authorization") || "";
       if (!env.ADMIN_TOKEN || auth !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: "brak uprawnień" }, origin, 401);
     }
@@ -53,6 +60,24 @@ export class Stats {
     if (url.pathname === "/stats" && req.method === "GET") {
       const humNow = Object.values(hum).filter((t) => now - t < 90000).length;
       return ok({ players: Object.keys(counts.players).length, gates: counts.gates, seventh: counts.seventh, choices: counts.choices, hum: { now: humNow, total: counts.humTotal }, rites: counts.rites ?? {}, pwa: counts.pwa ?? 0, readingsBack: counts.readingsBack ?? 0 });
+    }
+    if (url.pathname === "/stats" && req.method === "DELETE") {
+      // Zerowanie przed premierą: liczniki i znaczniki „już policzono” znikają; rejestr na żywo i pula kodów gościa zostają.
+      const keep = await this.state.storage.list({ prefix: "gosc" }); const rejestr = await this.state.storage.get("rejestr");
+      await this.state.storage.deleteAll();
+      if (rejestr) await this.state.storage.put("rejestr", rejestr);
+      for (const [k, v] of keep) await this.state.storage.put(k, v);
+      return ok({ ok: true, kept: keep.size + (rejestr ? 1 : 0) });
+    }
+    const store: Store = { get: (k) => this.state.storage.get(k), put: (k, v) => this.state.storage.put(k, v) };
+    if (url.pathname === "/gosc" && req.method === "POST") {
+      const b = (await req.json().catch(() => null)) as { who?: unknown; code?: unknown } | null;
+      const r = await redeem(store, b?.who, b?.code, now); return ok(r.body, r.status);
+    }
+    if (url.pathname === "/goscie" && req.method === "GET") return ok(await poolInfo(store));
+    if (url.pathname === "/goscie" && req.method === "PUT") {
+      const b = (await req.json().catch(() => null)) as { add?: unknown } | null;
+      const r = await addCodes(store, b?.add); return ok(r.body, r.status);
     }
     if (url.pathname === "/event" && req.method === "POST") {
       const b = (await req.json().catch(() => null)) as { who?: string; type?: string; gate?: number; id?: string; option?: string; seconds?: number; pledged?: number; hour?: number } | null;
