@@ -1,0 +1,82 @@
+{
+  "id": "szachy",
+  "status": "ODCINEK PRÓBNY. Widoczny tylko w trybie biegłego. Bez postaci i świata powieści. Oparty na recenzji naukowej i jednym doniesieniu o badaniach genetycznych; przed pokazaniem komukolwiek trzeba wykonać listę z końca strony.",
+  "kicker": "Akta ze źródeł · odcinek próbny",
+  "title": "Białe korki",
+  "lead": "Ostatniego dnia wykopalisk ktoś zobaczył w ścianie wykopu coś, co wyglądało jak białe korki. Sześćdziesiąt lat później wiadomo o nich więcej i mniej, niż napisano na początku. Przeczytaj sześć kartek i rozdziel sześć twierdzeń na trzy szuflady.",
+  "place": "Muzeum Zamkowe",
+  "docs": [
+    {
+      "id": "znalezisko",
+      "title": "Kartka 1 · Ostatni dzień",
+      "paragraphs": [
+        "„Szachy zostały znalezione – jak ma to zwykle miejsce w przypadku wielkich odkryć – przypadkowo w ostatnim dniu wykopalisk, w trakcie których pracownik techniczny Aleksander Śliwowski odkrył w profilu białe – jak to określił – korki”"
+      ],
+      "basis": { "kind": "zrodlo", "text": "W. Rajpold, recenzja książki A. Stempin „Szachy sandomierskie na tle znalezisk średniowiecznych figur szachowych z ziem polskich”, Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego 45, 2024, s. 239." }
+    },
+    {
+      "id": "sejf",
+      "title": "Kartka 2 · Sejf i chata",
+      "paragraphs": [
+        "Był rok 1962, wzgórze św. Jakuba. To jedyny na ziemiach polskich prawie kompletny zestaw szachów z wykopalisk: brakuje trzech pionków. Badaczka, która współkierowała wykopaliskami, opisała go w dwóch artykułach, w 1964 i 1970 r.",
+        "Potem szachy na długie lata trafiły do sejfu muzeum. Na wystawach pokazywano kopie.",
+        "W latach 2014–2015 archeolodzy wrócili na wzgórze i odsłonili chatę, w której szachy leżały. Okazała się znacznie większa i bogaciej wyposażona, niż sądzono: były w niej przedmioty ruskiego pochodzenia, srebrne ozdoby i naczynia na wino."
+      ],
+      "basis": { "kind": "rekonstrukcja", "text": "W. Rajpold, recenzja jw., 2024, s. 239–240." }
+    },
+    {
+      "id": "surowiec",
+      "title": "Kartka 3 · Z czego je wycięto",
+      "paragraphs": [
+        "Pierwsze publikacje podawały, że bierki zrobiono z poroża jelenia. Badania zoologiczne tę tezę obaliły.",
+        "Genetycy pobrali próbki z trzech pionków. Pierwszy okazał się wycięty z kości konia, drugi z kości krowy. Trzeci, dorobiony do zestawu później, jest z kości jelenia. Badacze liczyli po cichu na kość słoniową."
+      ],
+      "basis": { "kind": "rekonstrukcja", "text": "W. Rajpold, recenzja jw., 2024, s. 240 (zoologia); doniesienie o badaniach genetycznych Centrum Nowych Technologii UW w serwisie Medievalists.net, 2024." }
+    },
+    {
+      "id": "gips",
+      "title": "Kartka 4 · Ślady farby",
+      "paragraphs": [
+        "„Autorka udowodniła, że ślady brane przez niektórych za malowanie są w istocie resztkami po gipsie wykorzystanym do wykonania kopii, a następnie utrwalonymi przez niewprawną konserwację.”"
+      ],
+      "basis": { "kind": "zrodlo", "text": "W. Rajpold, recenzja jw., 2024, s. 241." }
+    },
+    {
+      "id": "spor",
+      "title": "Kartka 5 · Skąd przyszły",
+      "paragraphs": [
+        "Autorka monografii rozważa kilka kierunków, z których szachy mogły dotrzeć nad Wisłę, i najmocniej wskazuje na wpływy włoskie. Recenzent, który na co dzień opiekuje się szachami w muzeum, odpowiada jej tak:",
+        "„Muszę jednak napisać, że osobiście nie jestem do końca przekonany do tej właśnie koncepcji.”",
+        "„Za taką interpretacją może przemawiać fakt obecności w chacie, w której odkryto szachy, przedmiotów o ruskiej proweniencji, a jednocześnie brak przedmiotów mających zachodnie pochodzenie.”",
+        "„Taka interpretacja” to pochodzenie wschodnie. Recenzent dodaje, że w Kijowie żadnej z siedmiu znanych pracowni rogowniczych nie da się powiązać z wyrobem szachów, i radzi ostrożność."
+      ],
+      "basis": { "kind": "rekonstrukcja", "text": "W. Rajpold, recenzja jw., 2024, s. 241; zdania w cudzysłowach są cytatami z tej strony, reszta to streszczenie redakcji." }
+    },
+    {
+      "id": "czyje",
+      "title": "Kartka 6 · Czyje były",
+      "paragraphs": [
+        "Na tym wzgórzu od 1226 r. stoi klasztor dominikanów i to z nimi autorka monografii łączy szachy; recenzent uważa tę proweniencję za jedną z najlepiej umotywowanych. Ta sama książka wymienia jednak inne możliwości: karczmę, w której szachy były jedną z rozrywek, albo własność kupców idących szlakiem z Rusi na zachód."
+      ],
+      "basis": { "kind": "rekonstrukcja", "text": "W. Rajpold, recenzja jw., 2024, s. 241; rok założenia klasztoru dodała redakcja." }
+    }
+  ],
+  "claims": [
+    { "id": "t1", "text": "Szachy znaleziono ostatniego dnia wykopalisk.", "verdict": "ustalono", "doc": "znalezisko", "why": "Tak podaje opiekun zbioru, powołując się na wspomnienie opublikowane w 2012 r." },
+    { "id": "t2", "text": "Wszystkie bierki wycięto z poroża jelenia.", "verdict": "wykluczono", "doc": "surowiec", "why": "To teza pierwszych publikacji, obalona przez zoologa. Zbadane pionki są z kości konia i krowy; z jelenia jest tylko pionek dorobiony później, i to z kości, nie z poroża." },
+    { "id": "t3", "text": "Bierki były malowane.", "verdict": "wykluczono", "doc": "gips", "why": "Rzekoma farba to gips, który został po robieniu kopii i który utrwaliła nieumiejętna konserwacja." },
+    { "id": "t4", "text": "Szachy wykonano we Włoszech.", "verdict": "nie-ustalono", "doc": "spor", "why": "Autorka monografii wskazuje na wpływy włoskie, opiekun zbioru przytacza argumenty za wschodem. Dwoje badaczy, dwa kierunki, żadnego rozstrzygnięcia." },
+    { "id": "t5", "text": "Grali nimi dominikanie.", "verdict": "nie-ustalono", "doc": "czyje", "why": "To hipoteza najlepiej umotywowana, ale nie jedyna: w grze zostają karczma i kupcy ze szlaku." },
+    { "id": "t6", "text": "Chata, w której leżały, była bogatsza, niż sądzili odkrywcy.", "verdict": "ustalono", "doc": "sejf", "why": "Pokazały to wykopaliska z lat 2014–2015: większa chata, przedmioty ruskie, srebro, naczynia na wino." }
+  ],
+  "closing": [
+    "Z pierwszych ustaleń zostało niewiele: nie poroże, nie farba, nie uboga chata. Zostały dwa pytania, na które dwoje badaczy odpowiada inaczej, i żadne z nich nie udaje, że wie.",
+    "Szachy stoją na wystawie w Muzeum Zamkowym. Muzeum przejęło je na własność i zrobiło im osobną wystawę."
+  ],
+  "todo": [
+    "Przeczytać monografię A. Stempin (Fontes Archaeologici Posnanienses 29, Poznań 2024) i broszurę W. Rajpolda z 2023 r.; sprawdzić każde zdanie kartek 2, 3, 5 i 6.",
+    "Poprosić Muzeum Zamkowe o publikację wyników badań genetycznych; dziś znamy je z doniesienia prasowego.",
+    "Uzyskać zgodę muzeum i obojga badaczy na przywołanie ich sporu; pokazać im tekst.",
+    "Potwierdzić w muzeum, że na wystawie stoi oryginał, nie kopia."
+  ]
+}

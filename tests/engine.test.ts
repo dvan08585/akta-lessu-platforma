@@ -318,8 +318,8 @@ describe("seria ze źródeł", () => {
     expect(scoreClaims(ep, {}).correct).toBe(0);
   });
   it("odcinki nie używają świata powieści", () => {
-    const all = JSON.stringify(eps);
-    for (const w of ["Aneta", "Zieliński", "Sarama", "Memoria", "biegł", "zawieszk", "Lessu", "Ojciec Mateusz", "Ziarno prawdy"]) expect(all.includes(w) && !(w === "biegł" && /trybie biegłego/.test(all) && all.split("biegł").length === 2), w).toBe(false);
+    const all = JSON.stringify(eps.map((e) => ({ ...e, status: "" }))); // status mówi o trybie biegłego; treść nie może
+    for (const w of ["Aneta", "Zieliński", "Sarama", "Memoria", "biegł", "zawieszk", "Lessu", "Ojciec Mateusz", "Ziarno prawdy"]) expect(all.includes(w), w).toBe(false);
   });
 });
 
