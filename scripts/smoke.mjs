@@ -20,7 +20,8 @@ const PORT = 4179, BASE = `http://localhost:${PORT}/akta-lessu-platforma/`;
 const ALLOWED = [/\.workers\.dev$/, /^api\.open-meteo\.com$/, /^danepubliczne\.imgw\.pl$/];
 const fails = []; const ok = (cond, what) => { console.log(`${cond ? "  ok " : "BŁĄD "} ${what}`); if (!cond) fails.push(what); };
 
-const server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], { stdio: "ignore" });
+// Vite uruchamiany wprost przez node, nie przez npx: inaczej kill() zamyka tylko npx, a serwer podglądu zostaje i trzyma port.
+const server = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--port", String(PORT), "--strictPort"], { stdio: "ignore" });
 const stop = () => { try { server.kill(); } catch { /* już nie żyje */ } };
 process.on("exit", stop);
 for (let i = 0; i < 40; i++) { try { if ((await fetch(BASE)).ok) break; } catch { /* jeszcze wstaje */ } await new Promise((r) => setTimeout(r, 250)); }
