@@ -33,6 +33,21 @@ Zasada: poprawiamy to, co pokazał pomiar, a wynik zapisujemy tutaj z datą. Nar
 
 To pomiar w laboratorium na jednym ekranie. Nie mierzy prawdziwych telefonów w Sandomierzu, zasięgu w piwnicach ani tego, czy ktoś rozumie pierwszą sprawę. To pokaże Playtest 1.
 
+## Gra bez sieci (24 XII 2026)
+
+Test wykazał usterkę: po jednej wizycie w sieci gra **nie otwierała się** bez sieci, a przeładowanie strony pod ziemią kończyło się pustym ekranem. Przyczyna: pamięć podręczna zapisywała tylko to, co przeszło przez service workera, a pierwsza wizyta przechodzi obok niego. Druga przyczyna: czcionki dokumentów pobierały się dopiero przy pierwszym dokumencie pisanym odręcznie, więc bez sieci ich nie było.
+
+Poprawka: cztery sekundy po wejściu gra pobiera w tle listę plików, bez których nie ruszy (`precache.json`: ekran startowy, kod, style, czcionki, klucze spraw, rejestr, trzy dźwięki obrzędów; razem około 2,2 MB, z czego 1,7 MB to dźwięk). Robi to raz na wersję. Przy włączonym oszczędzaniu danych w telefonie dźwięki pomija.
+
+| Scenariusz | Przed | Po |
+|---|---|---|
+| Jedna wizyta w sieci, potem otwarcie bez sieci | pusta strona | gra się otwiera |
+| W sieci do pierwszego dokumentu, dalej bez sieci | działa, bez pisma odręcznego | działa z pismem |
+| Przeładowanie strony bez sieci | pusta strona | gracz zostaje tam, gdzie był |
+| Sprawa 1 i próg obrzędu ognia bez sieci | działa | działa |
+
+Czego to nie obejmuje: „Miasto” w trzech wymiarach, komnata, sceny i skan (osobne strony z ciężką biblioteką) oraz wszystko, co z natury wymaga sieci: finał we dwoje, odczyty innych graczy, pogoda i stan Wisły. Na prawdziwym telefonie pod ziemią nikt tego jeszcze nie sprawdził.
+
 ## Lejek pierwszej sesji (24 XII 2026)
 
 Automat przeszedł grę jak nowy gracz na telefonie, bez czytania i bez namysłu. To jest dolna granica: szybciej się nie da.
@@ -69,7 +84,7 @@ Przed każdym wypchnięciem większej zmiany (od 24 XII):
 npm run build && npm run smoke
 ```
 
-Test dymny przechodzi grę w przeglądarce jako nowy gracz i jako biegły: 35 sprawdzeń, w tym „pierwszy dokument po czterech stuknięciach”, „żadnych żądań do obcych serwerów”, „ekrany testowe zamknięte dla gracza” i brak poziomego przewijania na każdej bramie. Do serwera gry niczego nie wysyła. Wymaga Playwrighta (`npm i -D playwright && npx playwright install chromium`).
+Test dymny przechodzi grę w przeglądarce jako nowy gracz i jako biegły: 44 sprawdzenia, w tym „pierwszy dokument po czterech stuknięciach”, „żadnych żądań do obcych serwerów”, „ekrany testowe zamknięte dla gracza” i brak poziomego przewijania na każdej bramie. Do serwera gry niczego nie wysyła. Wymaga Playwrighta (`npm i -D playwright && npx playwright install chromium`).
 
 Pełny pomiar:
 

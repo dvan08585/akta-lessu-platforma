@@ -69,7 +69,31 @@ addEventListener("hashchange", route);
 app.ready.then(route);
 
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
-  navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw.js").catch(() => {});
+  navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw.js").then(() => setTimeout(warmCache, 4000)).catch(() => {});
+}
+
+// Gra ma działać pod ziemią po JEDNEJ wizycie w sieci. Service worker zapamiętuje tylko to, co przez niego przeszło, a pierwsza wizyta
+// (i każda nowa wersja) przechodzi w części obok niego. Dlatego raz na wersję pobieramy w tle listę z precache.json: ekran startowy,
+// kod, style, czcionki dokumentów, klucze i dźwięki obrzędów. Przy włączonym oszczędzaniu danych dźwięki pomijamy.
+const WARM_KEY = "akta-lessu:cache";
+async function warmCache(): Promise<void> {
+  try {
+    if (localStorage.getItem(WARM_KEY) === __BUILD__) return;
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) await new Promise<void>((res) => { navigator.serviceWorker.addEventListener("controllerchange", () => res(), { once: true }); setTimeout(res, 5000); });
+    if (!navigator.serviceWorker.controller) return; // bez sterującego workera pobieranie nic by nie zapisało; spróbujemy przy następnym wejściu
+    const base = import.meta.env.BASE_URL;
+    const list = (await (await fetch(base + "precache.json", { cache: "no-store" })).json()) as { build: string; files: string[]; audio: string[] };
+    if (list.build !== __BUILD__) return; // strona jest starsza niż serwer: najpierw „Odśwież”
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    let ok = true;
+    for (const f of [...list.files, ...(saveData ? [] : list.audio)]) { try { const r = await fetch(base + (f === "./" ? "" : f)); if (!r.ok) ok = false; } catch { ok = false; } }
+    if (!ok) return;
+    // Porządek: stare wersje kodu i stylów nie są już potrzebne.
+    const keep = new Set(list.files.map((f) => new URL(base + f, location.origin).pathname));
+    for (const k of await caches.keys()) { const c = await caches.open(k); for (const req of await c.keys()) { const path = new URL(req.url).pathname; if (path.includes("/assets/") && !keep.has(path)) await c.delete(req); } }
+    if (!saveData) localStorage.setItem(WARM_KEY, __BUILD__);
+  } catch { /* bez sieci albo bez pamięci: nic, gra działa jak dotąd */ }
 }
 
 // Nowa wersja na serwerze: karta otwarta od dawna (albo ekran początkowy) nie robi nawigacji, więc sama by jej nie zobaczyła.

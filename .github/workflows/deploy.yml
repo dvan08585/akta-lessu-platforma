@@ -21,6 +21,11 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Test dymny: przejście gry w przeglądarce (nowy gracz, tryb biegłego, bez sieci). Nieudany test zatrzymuje wdrożenie.
+      # Playwright celowo nie jest w package.json: instalujemy go tylko tutaj.
+      - run: npm install --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      - run: npm run smoke
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:

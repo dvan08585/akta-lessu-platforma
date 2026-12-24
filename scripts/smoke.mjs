@@ -98,6 +98,38 @@ console.log("Tryb biegłego");
   await s.ctx.close();
 }
 
+// 3. Bez sieci: jedna wizyta w sieci ma wystarczyć, żeby grę otworzyć i przejść sprawę 1 pod ziemią.
+console.log("Bez sieci");
+{
+  const s = await session(); let p = s.page;
+  await p.goto(BASE, { waitUntil: "load" });
+  const warmed = await p.waitForFunction(() => localStorage.getItem("akta-lessu:cache"), null, { timeout: 40000 }).then(() => true, () => false);
+  ok(warmed, "po pierwszej wizycie pliki gry są w pamięci telefonu");
+  await p.close(); await s.ctx.setOffline(true);
+  p = await s.ctx.newPage(); const failed = [];
+  p.on("requestfailed", (r) => { const u = new URL(r.url()); if (u.hostname === "localhost" && !/version\.json|precache\.json/.test(u.pathname)) failed.push(u.pathname); });
+  p.on("pageerror", (e) => failed.push(String(e).slice(0, 120)));
+  const opened = await p.goto(BASE, { waitUntil: "load", timeout: 10000 }).then(() => true, () => false);
+  ok(opened && await p.getByRole("button", { name: "Pomiń" }).isVisible().catch(() => false), "gra otwiera się bez sieci");
+  if (opened) {
+    await p.getByRole("button", { name: "Pomiń" }).click();
+    await p.getByRole("button", { name: "Otwórz akta" }).or(p.getByRole("link", { name: "Otwórz akta" })).first().click();
+    await p.locator("article.doc").first().waitFor({ timeout: 5000 });
+    const tabs = p.locator(".doc-nav button:not(.locked)"); for (let i = 1; i < await tabs.count(); i++) await tabs.nth(i).click();
+    for (const w of ["poniżej 6,1 m", "od spodu", "Halinę", "przed", "biały gołąb z gołębnika grodu", "spod ziemi", "zamknęła ich pod sobą"]) await p.locator(".bank button", { hasText: w }).first().click();
+    await p.getByRole("button", { name: "Sprawdź zawieszką" }).click(); await p.waitForTimeout(800);
+    const st = await p.evaluate(() => JSON.parse(localStorage.getItem("akta-lessu:v1")));
+    ok(Array.isArray(st.solvedCases) && st.solvedCases.includes(1), "sprawa 1 rozwiązana bez sieci");
+    for (const r of ["#/miedzy/ogien", "#/mapa", "#/zeszyt"]) { await p.evaluate((h) => { location.hash = h; }, r); await p.waitForTimeout(700); ok((await p.locator("#tresc").innerText()).trim().length > 40, `ekran ${r} działa bez sieci`); }
+    const fonts = await p.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter((f) => f.status === "error").length; });
+    ok(fonts === 0, "czcionki dokumentów wczytane z pamięci");
+    const reloaded = await p.reload({ waitUntil: "load", timeout: 10000 }).then(() => true, () => false); await p.waitForTimeout(600);
+    ok(reloaded && (await p.locator("#tresc").innerText().catch(() => "")).trim().length > 40, "przeładowanie bez sieci nie gubi gry");
+  }
+  ok(failed.length === 0, `żadnych nieudanych pobrań własnych plików (${failed.slice(0, 3).join(", ") || "brak"})`);
+  await s.ctx.close();
+}
+
 await browser.close(); stop();
 console.log(fails.length ? `\nNIE PRZESZŁO: ${fails.length}\n- ${fails.join("\n- ")}` : "\nTest dymny przeszedł.");
 process.exit(fails.length ? 1 : 0);
