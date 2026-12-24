@@ -65,7 +65,7 @@ export function dateline(riverNote?: (cm: number) => string | null): HTMLElement
 export function viewIntro(app: App): HTMLElement {
   const solved = app.state.solvedCases.length;
   const letter = h("article", { class: "doc mono letter" },
-    h("h4", {}, "Komenda Powiatowa Policji w Sandomierzu"),
+    h("h4", { "aria-level": "2" }, "Komenda Powiatowa Policji w Sandomierzu"),
     h("div", { class: "src" }, "Zlecenie nr 7/G. Do rąk własnych. Biegły z zakresu geologii, Kraków."),
     h("p", {}, addr(app, "Szanowna Pani,", "Szanowny Panie,", "Szanowna Pani, Szanowny Panie,")),
     h("p", {}, "w związku z postępowaniem w sprawie śmierci prof. W. oraz częściowego zawalenia korytarza pod Wzgórzem Miejskim zwracam się z prośbą o sporządzenie opinii o stabilności podziemi pod siedmioma wzgórzami miasta. Dotychczasowy biegły został wyłączony ze sprawy z powodu konfliktu interesów."),
@@ -227,7 +227,7 @@ export function dailyBox(app: App): HTMLElement {
   const m = pickDaily(app.mikro);
   const key = dayKey();
   const done = app.state.daily[key];
-  const doc = h("article", { class: "doc hand" }, h("h4", {}, m.title), h("p", {}, addrText(app, m.doc)));
+  const doc = h("article", { class: "doc hand" }, h("h4", { "aria-level": "3" }, m.title), h("p", {}, addrText(app, m.doc)));
   const box = h("div", { class: "gatebox daily" }, h("h3", {}, "Mikro-akta na dziś"), doc);
   if (done !== undefined) {
     doc.append(h("span", { class: `stamp ${done ? "" : "cold"}`, "aria-label": done ? "rozpoznane" : "nie dziś" }, done ? "Rozpoznane" : "Nie dziś"));
@@ -270,7 +270,7 @@ export function readingBox(app: App, hill?: number): HTMLElement {
 }
 
 function docEl(app: App, d: Doc): HTMLElement {
-  const el = h("article", { class: `doc ${d.style ?? ""}` }, h("h4", {}, d.title), h("div", { class: "src" }, d.source));
+  const el = h("article", { class: `doc ${d.style ?? ""}` }, h("h4", { "aria-level": "3" }, d.title), h("div", { class: "src" }, d.source));
   if (d.requiresNoon && new Date().getHours() !== 12 && !app.state.testMode) {
     el.append(h("p", { class: "dawn-locked" }, "Czytelne tylko między dwunastą a pierwszą, kiedy dzwon Piotr uderza dwanaście razy. Wróć w południe."));
     return el;
@@ -309,7 +309,7 @@ export function viewCase(app: App, c: CaseData, sec: HTMLElement): HTMLElement {
   // Luki przed dokumentami: gracz widzi, czego ma szukać, zanim zacznie czytać (pretesting). Bank i wypełnianie są niżej, po aktach.
   if (!solvedAlready) for (const q of c.questions) if (q.kind === "fill" && q.bank) {
     const parts = q.text.split("___");
-    sec.append(h("article", { class: "doc mono formularz" }, h("h4", {}, "Ustalenie biegłego: do wypełnienia"), h("div", { class: "src" }, "Formularz programu. Luki wypełnia biegły po lekturze akt (niżej)."),
+    sec.append(h("article", { class: "doc mono formularz" }, h("h4", { "aria-level": "3" }, "Ustalenie biegłego: do wypełnienia"), h("div", { class: "src" }, "Formularz programu. Luki wypełnia biegły po lekturze akt (niżej)."),
       h("p", {}, ...parts.flatMap((t, i) => (i < parts.length - 1 ? [t, h("span", { class: "blank" }, "\u00a0".repeat(9))] : [t]))),
       q.gapNotes ? h("p", { class: "faint" }, Object.entries(q.gapNotes).map(([k, v]) => `luka ${k}: ${v}`).join(" · ")) : null));
   }
@@ -326,7 +326,7 @@ export function viewCase(app: App, c: CaseData, sec: HTMLElement): HTMLElement {
   for (const d of c.docs) {
     const i = docs.indexOf(d);
     // Dokument „tylko na miejscu": zakładka wyblakła, ale dotknięcie tłumaczy, gdzie i jak go otworzyć (kod QR u strażnika / w lokalu), zamiast milczeć.
-    docNav.append(i >= 0 ? h("button", { role: "tab", onclick: () => show(i) }, d.title.replace("Dokument ", "")) : h("button", { role: "tab", class: "locked", "aria-disabled": "true", onclick: () => { docBox.replaceChildren(h("article", { class: "doc hand" }, h("h4", {}, d.title), h("div", { class: "src" }, d.source), h("p", {}, "Ta kartka nie przyjdzie pocztą. Leży tam, gdzie została napisana. W Sandomierzu, w tym miejscu, jest kod: zeskanuj go telefonem, a dokument otworzy się tutaj. Nie jest potrzebny do ustalenia. Jest nagrodą za drogę."))); docNav.querySelectorAll("button").forEach((b) => b.setAttribute("aria-current", "false")); } }, d.title.replace("Dokument ", "")));
+    docNav.append(i >= 0 ? h("button", { role: "tab", onclick: () => show(i) }, d.title.replace("Dokument ", "")) : h("button", { role: "tab", class: "locked", "aria-disabled": "true", onclick: () => { docBox.replaceChildren(h("article", { class: "doc hand" }, h("h4", { "aria-level": "3" }, d.title), h("div", { class: "src" }, d.source), h("p", {}, "Ta kartka nie przyjdzie pocztą. Leży tam, gdzie została napisana. W Sandomierzu, w tym miejscu, jest kod: zeskanuj go telefonem, a dokument otworzy się tutaj. Nie jest potrzebny do ustalenia. Jest nagrodą za drogę."))); docNav.querySelectorAll("button").forEach((b) => b.setAttribute("aria-current", "false")); } }, d.title.replace("Dokument ", "")));
   }
   show(0);
   sec.append(h("h3", {}, "Dokumenty"), docNav, docBox);
@@ -446,7 +446,7 @@ export function viewCase(app: App, c: CaseData, sec: HTMLElement): HTMLElement {
     // Wypełnione Ustalenie jako dokument z pieczęcią (informacja zwrotna: gracz widzi całe zdanie, które ustalił)
     if (!sec.querySelector(".doc.ustalenie")) for (const q of c.questions) if (q.kind === "fill" && q.bank && q.answerWords) {
       const parts = q.text.split("___");
-      const art = h("article", { class: "doc mono stamped ustalenie" }, h("h4", {}, "Ustalenie biegłego"), h("div", { class: "src" }, "Wypełnione. Przyjęte do rejestru programu."),
+      const art = h("article", { class: "doc mono stamped ustalenie" }, h("h4", { "aria-level": "3" }, "Ustalenie biegłego"), h("div", { class: "src" }, "Wypełnione. Przyjęte do rejestru programu."),
         h("p", {}, ...parts.flatMap((t, i) => (i < parts.length - 1 ? [t, h("strong", {}, q.answerWords![i] ?? "")] : [t]))));
       result.insertAdjacentElement("beforebegin", art);
     }
@@ -522,7 +522,7 @@ export function viewCase(app: App, c: CaseData, sec: HTMLElement): HTMLElement {
   /** Jedyna decyzja, która jest całą puentą: wpisać siódmą pozycję do rejestru Fundacji, czy zostawić pustą. */
   function renderRegister() {
     const p = c.pair!;
-    const reg = h("article", { class: "doc mono" }, h("h4", {}, "Rejestr statusów"), h("div", { class: "src" }, `Fundacja ${app.cfg.fundacjaNazwa}. Do uzupełnienia przez biegłego.`));
+    const reg = h("article", { class: "doc mono" }, h("h4", { "aria-level": "3" }, "Rejestr statusów"), h("div", { class: "src" }, `Fundacja ${app.cfg.fundacjaNazwa}. Do uzupełnienia przez biegłego.`));
     for (const line of p.register.split("\n")) reg.append(h("p", {}, line.startsWith("1.") && app.state.unstableGates.includes(1) ? "1. Punkt 1, Brama Pierwsza (Wzg. Żmigrodzkie): otwarty przez biegłego (niestabilny)" : line));
     const yes = h("button", {}, p.yes);
     const no = h("button", { class: "primary" }, p.no);
@@ -556,7 +556,7 @@ export function viewCase(app: App, c: CaseData, sec: HTMLElement): HTMLElement {
 
     // 1. Rozwiązanie: proza.
     const sol = h("div", { class: "solution fade-in" });
-    if (c.solutionDoc) { const art = h("article", { class: `doc ${c.solutionDoc.style ?? "hand"}` }, h("h4", {}, c.solutionDoc.title), h("div", { class: "src" }, c.solutionDoc.source)); for (const p of c.solution) art.append(h("p", {}, addrText(app, p))); sol.append(art); }
+    if (c.solutionDoc) { const art = h("article", { class: `doc ${c.solutionDoc.style ?? "hand"}` }, h("h4", { "aria-level": "3" }, c.solutionDoc.title), h("div", { class: "src" }, c.solutionDoc.source)); for (const p of c.solution) art.append(h("p", {}, addrText(app, p))); sol.append(art); }
     else for (const p of c.solution) sol.append(h("p", {}, addrText(app, p)));
     if (c.pair) for (const p of c.pair.finale) sol.append(h("p", { class: "finale" }, addrText(app, p)));
 
@@ -567,7 +567,7 @@ export function viewCase(app: App, c: CaseData, sec: HTMLElement): HTMLElement {
     if (c.reward) {
       const r = app.rewards[c.reward.file];
       if (r) {
-        const art = h("article", { class: "doc hand", style: "display:none" }, h("h4", {}, r.title), h("div", { class: "src" }, r.note));
+        const art = h("article", { class: "doc hand", style: "display:none" }, h("h4", { "aria-level": "3" }, r.title), h("div", { class: "src" }, r.note));
         for (const p of r.paragraphs) art.append(h("p", {}, addrText(app, p)));
         const open = h("a", { href: "#", class: "reward-link", onclick: (e: Event) => { e.preventDefault(); art.style.display = ""; open.remove(); } }, r.title);
         tail.append(h("p", { class: "muted" }, "Nagroda · ", open), art);
@@ -741,7 +741,7 @@ export function viewInbox(app: App): HTMLElement {
   if (!arrived.length && !waiting.length) sec.append(h("p", { class: "faint" }, "Nikt jeszcze nie napisał. Ludzie w Sandomierzu piszą po tym, co zrobisz, nie przed."));
   for (const m of arrived) {
     const unread = fresh.has(m.id);
-    const card = h("article", { class: `doc letter-card ${unread ? "unread" : ""}` }, h("h4", {}, m.from), h("div", { class: "src" }, fmtWhen(new Date(inbox.scheduled[m.id]))), h("p", {}, addrText(app, m.text)));
+    const card = h("article", { class: `doc letter-card ${unread ? "unread" : ""}` }, h("h4", { "aria-level": "3" }, m.from), h("div", { class: "src" }, fmtWhen(new Date(inbox.scheduled[m.id]))), h("p", {}, addrText(app, m.text)));
     if (m.reply) {
       const chosen = inbox.replies[m.id];
       if (chosen !== undefined) card.append(h("p", { class: "reply" }, "Ty: ", addrText(app, m.reply[chosen])));

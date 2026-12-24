@@ -17,7 +17,7 @@ export function viewSeria(app: App, id: string): HTMLElement {
   sec.append(h("p", { class: "kicker" }, `${ep.kicker} · ${ep.place}`), h("h2", {}, ep.title), h("p", {}, ep.lead), h("div", { class: "callout" }, h("p", {}, ep.status)));
   sec.append(h("h3", {}, "Kartki"));
   for (const d of ep.docs) {
-    sec.append(h("article", { class: `doc ${d.basis.kind === "zrodlo" ? "cytat" : ""}`, id: `kartka-${d.id}` }, h("h4", {}, d.title), ...d.paragraphs.map((p) => h("p", {}, p)), h("div", { class: `basis ${d.basis.kind}` }, basisLine(d))));
+    sec.append(h("article", { class: `doc ${d.basis.kind === "zrodlo" ? "cytat" : ""}`, id: `kartka-${d.id}` }, h("h4", { "aria-level": "3" }, d.title), ...d.paragraphs.map((p) => h("p", {}, p)), h("div", { class: `basis ${d.basis.kind}` }, basisLine(d))));
   }
 
   sec.append(h("h3", {}, "Trzy szuflady"));
@@ -44,7 +44,7 @@ export function viewSeria(app: App, id: string): HTMLElement {
       r.note.replaceChildren(h("b", {}, `${s.per[r.id] ? "Zgadza się" : "Akta mówią inaczej"}: ${VERDICT_LABEL[c.verdict].toLowerCase()}. `), c.why + " ", h("a", { href: `#kartka-${c.doc}`, onclick: (e: Event) => { e.preventDefault(); document.getElementById(`kartka-${c.doc}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); } }, `(${title})`));
     }
     closeBtn.remove();
-    result.replaceChildren(h("article", { class: "doc" }, h("h4", {}, `Zamknięto: ${s.correct} z ${s.total}`), ...ep!.closing.map((p) => h("p", {}, p))),
+    result.replaceChildren(h("article", { class: "doc" }, h("h4", { "aria-level": "3" }, `Zamknięto: ${s.correct} z ${s.total}`), ...ep!.closing.map((p) => h("p", {}, p))),
       h("div", { class: "callout" }, h("div", {}, h("p", {}, h("b", {}, "Zanim ktokolwiek to zobaczy:")), h("ul", { style: "margin:0.4rem 0 0; padding-left:1.1rem" }, ...ep!.todo.map((t) => h("li", {}, t))))));
     result.scrollIntoView({ behavior: "smooth", block: "start" });
   }

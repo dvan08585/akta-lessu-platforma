@@ -15,10 +15,10 @@ export function viewSprostowanie(app: App): HTMLElement {
   if (!app.state.testMode) { sec.append(h("p", { class: "muted" }, "Ten dokument dołącza się do akt po ostatniej sprawie."), h("div", { class: "verdict" }, back("Wróć do akt", "#/akta"))); return sec; }
   sec.append(h("div", { class: "callout" }, h("p", {}, data.status)));
   const name = `${app.cfg.fundacjaNazwa}`;
-  const doc = h("article", { class: "doc" }, h("h4", {}, "Do akt: wykaz"), h("p", {}, app.state.address === "f" ? data.leadF : data.lead));
+  const doc = h("article", { class: "doc" }, h("h4", { "aria-level": "3" }, "Do akt: wykaz"), h("p", {}, app.state.address === "f" ? data.leadF : data.lead));
   for (const kind of Object.keys(data.kinds) as Kind[]) {
     const items = data.items.filter((i) => i.kind === kind); if (!items.length) continue;
-    doc.append(h("h4", { style: "margin-top:1.4rem" }, data.kinds[kind]));
+    doc.append(h("h4", { "aria-level": "3", style: "margin-top:1.4rem" }, data.kinds[kind]));
     for (const i of items) doc.append(h("p", {}, h("b", {}, i.what + ". "), i.text.replace("{FUNDACJA}", name)));
   }
   doc.append(h("p", { class: "quote", style: "margin-top:1.4rem" }, data.closing));

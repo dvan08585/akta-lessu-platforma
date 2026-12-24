@@ -15,7 +15,7 @@ export function viewProtokol(app: App): HTMLElement {
   const line = (k: string, v: string) => h("p", {}, h("b", {}, k + ": "), v);
   const notes = s.notebook;
   const whenOf = (pred: (e: { text: string; meta: string }) => boolean) => { const e = notes.find(pred); return e ? fmtWhen(new Date(e.at)) : null; };
-  const art = h("article", { class: "doc mono stamped" }, h("h4", {}, "Program „Sandomierz Pod Spodem”"), h("div", { class: "src" }, `Wyciąg z rejestru zdarzeń urządzenia biegłego. Sporządzono ${fmtWhen(now)}. Do serwera programu poszły tylko liczby, bez osoby.`));
+  const art = h("article", { class: "doc mono stamped" }, h("h4", { "aria-level": "3" }, "Program „Sandomierz Pod Spodem”"), h("div", { class: "src" }, `Wyciąg z rejestru zdarzeń urządzenia biegłego. Sporządzono ${fmtWhen(now)}. Do serwera programu poszły tylko liczby, bez osoby.`));
   art.append(line("Biegły", addr(app, "forma żeńska", "forma męska", "forma nieokreślona") + ", bez nazwiska (zgodnie z zasadą programu)"));
   // sprawy i bramy
   const rows: string[] = [];

@@ -167,7 +167,7 @@ export function viewInterlude(app: App, id: string): HTMLElement {
     else if (!reduced) { const glow = h("div", { class: "glow soft" }); glow.style.setProperty("--cx", "50%"); glow.style.setProperty("--cy", "55%"); document.body.append(glow); setTimeout(() => glow.classList.add("out"), 900); setTimeout(() => glow.remove(), 1900); }
     try { navigator.vibrate?.(rite ? 120 : [60, 80, 160]); } catch { /* */ }
     const sol = h("div", { class: "solution fade-in" });
-    if (rite) { const r = it.rite!; sol.append(h("article", { class: "doc hand rite-closing" }, h("h4", {}, "Zeszyt geolożki"), h("div", { class: "src" }, `Obrzęd bramy ${it.gate}. Słowo: ${r.word}.${note.includes("na słowo") ? " Przyjęto na słowo." : ""}`), h("p", {}, r.closing))); }
+    if (rite) { const r = it.rite!; sol.append(h("article", { class: "doc hand rite-closing" }, h("h4", { "aria-level": "3" }, "Zeszyt geolożki"), h("div", { class: "src" }, `Obrzęd bramy ${it.gate}. Słowo: ${r.word}.${note.includes("na słowo") ? " Przyjęto na słowo." : ""}`), h("p", {}, r.closing))); }
     sol.append(h("p", {}, it.reveal!));
     const to = it.gate !== undefined ? `#/brama/${it.gate}` : "#/mapa";
     const showSolution = () => { verdict.replaceChildren(sol, ...extra, h("div", { class: "verdict" }, next(it.gate !== undefined ? "Wróć do bramy" : "Ruszaj dalej", to))); sol.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); };
@@ -458,7 +458,7 @@ export function viewInterlude(app: App, id: string): HTMLElement {
     const probe = h("canvas", { width: "32", height: "24", style: "display:none" }) as HTMLCanvasElement;
     const page = h("article", { class: "doc hand darkpage" });
     const lines = it.secret!.map((t) => h("p", { style: "opacity:0" }, t));
-    page.append(h("h4", {}, "Kartka, której nie było w aktach"), ...lines);
+    page.append(h("h4", { "aria-level": "3" }, "Kartka, której nie było w aktach"), ...lines);
     const status = h("p", { class: "mono muted" }, "światło: …");
     const camBtn = h("button", { class: "primary" }, "Niech kamera patrzy");
     const hold = h("button", {}, "Trzymaj: ciemno");
@@ -707,7 +707,7 @@ export function viewInterlude(app: App, id: string): HTMLElement {
   /** Lustro: tekst w odbiciu, do przeczytania w lustrze. Zero technologii. */
   function renderMirror() {
     sec.append(h("p", { class: "quote" }, it.intro!)); if (it.cue) sec.append(h("p", { class: "cue" }, it.cue));
-    const page = h("article", { class: "doc hand mirror" }, h("h4", {}, "Kartka w odbiciu"));
+    const page = h("article", { class: "doc hand mirror" }, h("h4", { "aria-level": "3" }, "Kartka w odbiciu"));
     it.secret!.forEach((t) => page.append(h("p", {}, t)));
     sec.append(page);
     const opts = h("div", { class: "opts", role: "radiogroup" });

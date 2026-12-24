@@ -13,7 +13,7 @@ export function viewPaszport(app: App): HTMLElement {
   const sec = h("section", { class: "fade-in paszport" }, topbar(app, "#/zeszyt"), crumb("Paszport", "#/zeszyt", "Zeszyt"), h("h2", {}, "Paszport bram"));
   const s = app.state;
   const passedAt = (gate: number): string | null => { const g = GESTURE_OF[gate]; if (g && !s.interludesDone.includes(g) && !s.testMode) return null; const e = s.notebook.find((n) => n.meta === `brama ${gate} przebyta`); return e ? fmtWhen(new Date(e.at)) : (s.testMode ? "tryb biegłego" : null); };
-  const sheet = h("article", { class: "doc mono sheet" }, h("h4", {}, "Program „Sandomierz Pod Spodem” · Paszport bram"), h("div", { class: "src" }, "Siedem bram, siedem pieczęci. Pieczęć strażnika w polu po prawej. Zamknięty lokal nie blokuje: zdjęcie tego paszportu przy wejściu liczy się jak pieczęć. Pieczęć zastępcza: w punkcie zgłoszeń konkursu (adres w regulaminie)."));
+  const sheet = h("article", { class: "doc mono sheet" }, h("h4", { "aria-level": "3" }, "Program „Sandomierz Pod Spodem” · Paszport bram"), h("div", { class: "src" }, "Siedem bram, siedem pieczęci. Pieczęć strażnika w polu po prawej. Zamknięty lokal nie blokuje: zdjęcie tego paszportu przy wejściu liczy się jak pieczęć. Pieczęć zastępcza: w punkcie zgłoszeń konkursu (adres w regulaminie)."));
   const rows = h("div", { class: "pp-rows" });
   for (const g of [...app.map.gates].sort((a, b) => a.n - b.n)) {
     const c = app.caseForGate(g.n); const when = passedAt(g.n);

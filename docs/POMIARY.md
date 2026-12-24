@@ -25,7 +25,7 @@ Zasada: poprawiamy to, co pokazał pomiar, a wynik zapisujemy tutaj z datą. Nar
 
 ### Co zostało
 
-- **Kolejność nagłówków** (uwaga umiarkowana, 6 ekranów): tytuł dokumentu jest nagłówkiem czwartego poziomu zaraz pod drugim. Czytnik ekranu to przeżyje; poprawka wymaga zmiany wszystkich stylów dokumentów, więc czeka na okazję.
+- ~~Kolejność nagłówków~~ poprawiona 24 XII: tytuły dokumentów mają dla czytnika ekranu poziom trzeci, wygląd bez zmian. axe na 15 ekranach w obu motywach: brak naruszeń.
 - **Nieużywany kod przy starcie** (około 49 kB przed kompresją): ekran startowy pobiera kod wszystkich bram. Podział na części według bram da się zrobić, ale zysk przy wyniku 100 jest mały, a ryzyko dla działania bez sieci realne. Nie ruszać przed premierą.
 - **Kontrast:** axe nie znalazł ani jednego naruszenia w żadnym motywie.
 
