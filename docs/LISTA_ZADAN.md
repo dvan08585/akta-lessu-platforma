@@ -200,7 +200,7 @@ Tło: `docs/PANEL_2026-12_ROZSZERZENIA.md` (synteza, sekcja 11 z weryfikacją) i
 92. **Seria ze źródeł pod osobną nazwą**: tak albo nie (P). Jeśli tak, przejść odcinek próbny w trybie biegłego i powiedzieć, czy „trzy szuflady” to dobra forma.
 93. **Sojusz „Sandomierz kryminalny”** z dwoma autorami: tak albo nie (m, po akcie III). Szkice listów: `content-prywatne/PISMA_SZKICE.md`.
 94. **Kody gościa**: czy sprawa 1 ma być dostępna bez książki, komu i za ile (P, razem z A24). Punkt decyzyjny 31 III 2027.
-95. **Kopia plików prywatnych** (M, dziś): `content-prywatne/` i `codes.local.json` istnieją tylko w sesji i w paczce zip, którą dostałeś. Zalecane: prywatne repozytorium tylko na ten folder.
+95. ~~Kopia plików prywatnych~~ **zrobione 24 XII 2026**: autor zapisał paczkę zip u siebie. Po każdej zmianie w `content-prywatne/` potrzebna jest nowa paczka. Pierwotny wpis: `content-prywatne/` i `codes.local.json` istnieją tylko w sesji i w paczce zip, którą dostałeś. Zalecane: prywatne repozytorium tylko na ten folder.
 
 ### D. Serwery: nowe
 96. `cd backend && npx wrangler deploy` po zmianach z 24 XII (pula kodów gościa, zerowanie liczników). Do tego czasu serwer działa po staremu i nic się nie psuje.
