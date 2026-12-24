@@ -49,7 +49,7 @@ curl -X DELETE "$URL/stats" -H "Authorization: Bearer $ADMIN_TOKEN"
 Znikają liczniki i znaczniki „już policzono”. Zostają: rejestr na żywo i pula kodów gościa. Działa po `npx wrangler deploy` wersji z 24 XII 2026 lub nowszej.
 
 ## Co strona wysyła
-`start` (przyjęcie zlecenia, raz na urządzenie), `pwa` (instalacja jako aplikacja, raz), `solved` i `gesture` z numerem bramy (raz na gracza), `rite` (brama, sekundy obrzędu do 3600, czy „na słowo”, godzina; bez treści), `reading_back` (odczyt odwzajemniony), `seventh_empty` / `seventh_filled`, `reply` i `choice` z identyfikatorem i opcją, `hum` co 30 s podczas sceny nucenia. Identyfikator gracza to skrót ziarna. Nic więcej; żadnych adresów, nazw, pozycji.
+`start` (przyjęcie zlecenia, raz na urządzenie), `pwa` (instalacja jako aplikacja, raz), `solved` i `gesture` z numerem bramy (raz na gracza), `rite` (brama, sekundy obrzędu do 3600, czy „na słowo”, godzina; bez treści), `reading_back` (odczyt odwzajemniony), `seventh_empty` / `seventh_filled`, `reply` i `choice` z identyfikatorem i opcją (od 24 XII także `choice` o identyfikatorze `wejscie`: czy scena wejścia została obejrzana do końca, czy pominięta), `hum` co 30 s podczas sceny nucenia. Identyfikator gracza to skrót ziarna. Nic więcej; żadnych adresów, nazw, pozycji.
 
 ## Limity planu darmowego
 100 000 żądań dziennie na Workers, Durable Objects w planie darmowym od 2025. Przy 10 000 graczy dziennie to kilkanaście tysięcy żądań. Wystarczy.

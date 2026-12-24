@@ -33,7 +33,45 @@ Zasada: poprawiamy to, co pokazał pomiar, a wynik zapisujemy tutaj z datą. Nar
 
 To pomiar w laboratorium na jednym ekranie. Nie mierzy prawdziwych telefonów w Sandomierzu, zasięgu w piwnicach ani tego, czy ktoś rozumie pierwszą sprawę. To pokaże Playtest 1.
 
+## Lejek pierwszej sesji (24 XII 2026)
+
+Automat przeszedł grę jak nowy gracz na telefonie, bez czytania i bez namysłu. To jest dolna granica: szybciej się nie da.
+
+| Etap | Czas od wejścia | Stuknięć łącznie | Wpisanych znaków |
+|---|---|---|---|
+| Strona wczytana (widać „Pomiń”) | 0,6 s | 0 | 0 |
+| Pojawia się „Dotknij, żeby usłyszeć miasto” | 5,9 s | 0 | 0 |
+| Pojawia się kamień do przytrzymania | 11,1 s | 1 | 0 |
+| Po przytrzymaniu: pytanie o formę | 24,0 s | 2 | 0 |
+| Pismo komisarza (162 słowa) | 25,5 s | 3 | 0 |
+| **Pierwszy dokument sprawy 1** | **26,6 s** | **4** | **0** |
+| Luki wypełnione, „Sprawdź zawieszką” | (czytanie) | 16 | 0 |
+| Próg obrzędu ognia | (czytanie) | 18 | 0 |
+
+Co z tego wynika:
+
+- **Do pierwszego dokumentu są cztery stuknięcia i zero pisania.** Kod, konto ani zgoda nie stoją na drodze. To jest dobrze i nie należy tego psuć.
+- **Z 27 sekund około 21 to czekanie wyreżyserowane** (dwa razy po pięć sekund przed przyciskiem, siedem sekund trzymania, pięć sekund rozlewającego się ciepła). „Pomiń” jest widoczne od pierwszej sekundy. Czy to czekanie buduje nastrój, czy wypycha ludzi, tego automat nie powie; od dziś liczy to serwer (ile osób ogląda wejście do końca, ile pomija; widać w „Liczbach programu”).
+- **Sprawa 1 to 671 słów w sześciu dokumentach**, czyli około trzech i pół minuty czytania przy 200 słowach na minutę, plus siedem luk z banku 24 wyrazów. Pierwsza sesja mieści się w dziesięciu minutach. Sprawy 2 do 4 są krótsze (289 do 375 słów).
+- **Jeden z sześciu dokumentów sprawy 1 jest zamknięty dla kogoś, kto siedzi w domu** (czytelny o świcie albo na miejscu). Do rozwiązania nie jest potrzebny, ale nowy gracz widzi wyblakłą zakładkę już w pierwszej minucie.
+
+Propozycje dla autora (żadnej nie wprowadziłem, bo zmieniają przebieg gry):
+
+1. Po Playteście 1 spojrzeć na licznik wejścia. Jeżeli pomija więcej niż co trzecia osoba, skrócić oba pięciosekundowe oczekiwania do trzech sekund.
+2. Zapytać testerów wprost o wyblakłą zakładkę w sprawie 1: zachęta czy zgrzyt.
+3. Nie dokładać niczego przed pierwszym dokumentem. Każde pole i każde pytanie w tym miejscu kosztuje graczy; dziś nie ma tam żadnego.
+
 ## Jak powtórzyć
+
+Przed każdym wypchnięciem większej zmiany (od 24 XII):
+
+```bash
+npm run build && npm run smoke
+```
+
+Test dymny przechodzi grę w przeglądarce jako nowy gracz i jako biegły: 33 sprawdzenia, w tym „pierwszy dokument po czterech stuknięciach”, „żadnych żądań do obcych serwerów”, „ekrany testowe zamknięte dla gracza” i brak poziomego przewijania na każdej bramie. Do serwera gry niczego nie wysyła. Wymaga Playwrighta (`npm i -D playwright && npx playwright install chromium`).
+
+Pełny pomiar:
 
 ```bash
 npm run build && npx vite preview --port 4173

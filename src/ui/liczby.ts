@@ -21,6 +21,8 @@ export function viewLiczby(app: App): HTMLElement {
     const out: HTMLElement[] = [h("h3", {}, "Teraz")];
     out.push(row("Biegłych (przyjęte zlecenie)", st.players), row("Instalacje jako aplikacja", st.pwa ?? 0), row("Odczyty odwzajemnione", st.readingsBack ?? 0));
     out.push(row("Siódma pozycja: pusta / rozstrzygnięte", `${st.seventh.empty} / ${st.seventh.total}`), row("Nucących teraz / łącznie", `${st.hum.now} / ${st.hum.total}`));
+    const we = st.choices?.["wejscie"] ?? {};
+    out.push(row("Wejście: obejrzane do końca / pominięte", `${we["cale"] ?? 0} / ${we["pominiete"] ?? 0}`));
     out.push(h("h3", {}, "Bramy"));
     for (let g = 1; g <= 7; g++) {
       const gg = st.gates[String(g)] ?? { solved: 0, gesture: 0 }; const r = st.rites?.[String(g)];

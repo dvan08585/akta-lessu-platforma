@@ -764,13 +764,17 @@ export function viewInbox(app: App): HTMLElement {
 export function viewOnboarding(app: App): HTMLElement {
   const sec = h("section", { class: "onboard" });
   const stage = h("div", { class: "stage" });
-  const skip = h("button", { class: "ghost skip", onclick: () => finishOnboarding() }, "Pomiń");
+  const skip = h("button", { class: "ghost skip", onclick: () => finishOnboarding(true) }, "Pomiń");
   sec.append(stage, skip);
   let bell: HTMLAudioElement | null = null;
   const line = (t: string) => h("p", { class: "line fade-in" }, t);           // proza
   const cue = (t: string) => h("p", { class: "cue fade-in" }, t);             // instrukcja: inny głos, inny krój
   const add = (node: HTMLElement, delay = 0) => setTimeout(() => stage.append(node), delay);
-  function finishOnboarding() { app.state.onboarded = true; save(app.state); if (bell) bell.pause(); go("#/"); }
+  function finishOnboarding(skipped = false) {
+    // Lejek: ile osób ogląda wejście do końca, a ile je pomija (anonimowy licznik; decyduje o długości sceny po Playteście 1).
+    if (!app.state.onboarded) sendEvent(app.cfg.backendUrl, app.state, { type: "choice", id: "wejscie", option: skipped ? "pominiete" : "cale" });
+    app.state.onboarded = true; save(app.state); if (bell) bell.pause(); go("#/");
+  }
 
   add(line("Halina pamięta rzeź."));
   add(line("Siedemset pięćdziesiąt trzy lata później do Sandomierza przyjechała geolożka."), 2600);
