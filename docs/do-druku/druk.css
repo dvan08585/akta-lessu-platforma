@@ -1,0 +1,38 @@
+/* Wspólny arkusz kartek do druku (A4, czarno na białym, bez tła: tanio w każdej drukarce). */
+@page { size: A4; margin: 16mm 15mm 16mm; }
+* { box-sizing: border-box; }
+html { font-size: 10.5pt; }
+body { margin: 0; font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; line-height: 1.38; color: #000; background: #fff; }
+h1 { font-size: 15pt; font-weight: 400; letter-spacing: 0.04em; margin: 0 0 1mm; }
+h2 { font-size: 10pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin: 5mm 0 1.5mm; border-bottom: 0.4pt solid #000; padding-bottom: 0.8mm; }
+h3 { font-size: 10.5pt; margin: 3mm 0 1mm; }
+p { margin: 0 0 1.8mm; }
+.kicker { font-size: 8pt; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 1.5mm; }
+.lead { font-style: italic; margin-bottom: 3mm; }
+.small { font-size: 8.5pt; }
+.szkic { position: fixed; top: -9mm; right: 0; font-size: 7.5pt; letter-spacing: 0.2em; text-transform: uppercase; }
+.page { break-after: page; }
+.page:last-child { break-after: auto; }
+table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; }
+th, td { border: 0.4pt solid #000; padding: 1mm 1.6mm; vertical-align: top; text-align: left; }
+th { font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+td.t { width: 14mm; } td.n { width: 7mm; text-align: center; } td.w { width: 48%; }
+tr.h td { height: 8.5mm; }
+.fields { display: flex; flex-wrap: wrap; gap: 2mm 6mm; margin: 2mm 0 3mm; }
+.fields span { white-space: nowrap; }
+.line { display: inline-block; border-bottom: 0.4pt solid #000; min-width: 28mm; height: 4.2mm; vertical-align: bottom; }
+.line.long { min-width: 70mm; } .line.full { display: block; width: 100%; height: 7.5mm; }
+.box { display: inline-block; width: 3.4mm; height: 3.4mm; border: 0.5pt solid #000; vertical-align: -0.4mm; margin: 0 1mm 0 2.5mm; }
+.box:first-child { margin-left: 0; }
+.o { display: inline-block; margin-right: 2.5mm; } .o .box { margin-left: 0; }
+.scale { white-space: nowrap; letter-spacing: 0.35em; }
+.frame { border: 0.6pt solid #000; padding: 3mm 4mm; margin: 2.5mm 0; }
+.say { border-left: 2pt solid #000; padding: 0.5mm 0 0.5mm 3.5mm; margin: 2mm 0 3mm; font-size: 12pt; }
+ol, ul { margin: 0 0 2mm; padding-left: 5.5mm; } li { margin: 0.6mm 0; }
+.cols { columns: 2; column-gap: 8mm; }
+.doc { border: 0.6pt solid #000; padding: 4mm 5mm; margin: 0 0 4mm; break-inside: avoid; }
+.doc .src { font-size: 8.5pt; font-style: italic; margin-bottom: 2mm; }
+.doc h3 { margin-top: 0; font-size: 9pt; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400; }
+.gap { display: inline-block; border-bottom: 0.5pt solid #000; min-width: 34mm; height: 4.5mm; vertical-align: bottom; }
+.bank { display: flex; flex-wrap: wrap; gap: 1.5mm 2mm; margin: 2mm 0; } .bank span { border: 0.4pt solid #000; padding: 0.6mm 2mm; font-size: 9.5pt; }
+.cut { border-top: 0.5pt dashed #000; margin: 5mm 0 3mm; font-size: 7.5pt; letter-spacing: 0.15em; text-transform: uppercase; padding-top: 1mm; }

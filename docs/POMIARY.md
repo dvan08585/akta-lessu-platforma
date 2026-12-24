@@ -68,7 +68,7 @@ Co z tego wynika:
 - **Do pierwszego dokumentu są cztery stuknięcia i zero pisania.** Kod, konto ani zgoda nie stoją na drodze. To jest dobrze i nie należy tego psuć.
 - **Z 27 sekund około 21 to czekanie wyreżyserowane** (dwa razy po pięć sekund przed przyciskiem, siedem sekund trzymania, pięć sekund rozlewającego się ciepła). „Pomiń” jest widoczne od pierwszej sekundy. Czy to czekanie buduje nastrój, czy wypycha ludzi, tego automat nie powie; od dziś liczy to serwer (ile osób ogląda wejście do końca, ile pomija; widać w „Liczbach programu”).
 - **Sprawa 1 to 671 słów w sześciu dokumentach**, czyli około trzech i pół minuty czytania przy 200 słowach na minutę, plus siedem luk z banku 24 wyrazów. Pierwsza sesja mieści się w dziesięciu minutach. Sprawy 2 do 4 są krótsze (289 do 375 słów).
-- **Jeden z sześciu dokumentów sprawy 1 jest zamknięty dla kogoś, kto siedzi w domu** (czytelny o świcie albo na miejscu). Do rozwiązania nie jest potrzebny, ale nowy gracz widzi wyblakłą zakładkę już w pierwszej minucie.
+- **Dwa z sześciu dokumentów sprawy 1 nie są dla kogoś, kto siedzi w domu w dzień**: zakładka V jest wyblakła (tylko na miejscu), a dokument VI otwiera się, ale jest czytelny tylko o świcie. Do rozwiązania nie są potrzebne, ale nowy gracz trafia na nie w pierwszej minucie.
 
 Propozycje dla autora (żadnej nie wprowadziłem, bo zmieniają przebieg gry):
 
