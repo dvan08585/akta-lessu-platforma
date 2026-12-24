@@ -85,7 +85,7 @@ Każda podstrona ma pod nawigacją okruszek „← Mapa · Brama N” (`crumb()`
 
 ## Zgodność
 
-Cel budowy: `es2020`, `safari14`, `chrome90`. W CSS nie polegamy na `:has()` (pieczęć dokumentu to klasa `.stamped`, zaznaczona opcja to `.checked` nadawana w kodzie) ani na samym `dvh` (zawsze z zapasem `vh`). Test: `scratchpad/smoke.cjs` przechodzi 12 ekranów w Chromium i zbiera błędy konsoli; WebKit w tym środowisku nie jest dostępny, Safari sprawdza autor na iPhonie.
+Cel budowy: `es2020`, `safari14`, `chrome90`. W CSS nie polegamy na `:has()` (pieczęć dokumentu to klasa `.stamped`, zaznaczona opcja to `.checked` nadawana w kodzie) ani na samym `dvh` (zawsze z zapasem `vh`). Test: `npm run smoke` (`scripts/smoke.mjs`, opis niżej) przechodzi grę w Chromium i zbiera błędy konsoli; WebKit w tym środowisku nie jest dostępny, Safari sprawdza autor na iPhonie.
 
 ## Kod biegłego (`engine/pair.ts`)
 
@@ -101,3 +101,17 @@ Po zostawieniu siódmej pozycji pustej gra zapisuje `finaleAt` i wystawia kod bi
 - **Regulamin w grze**: `node scripts/build-regulamin.mjs` zamienia `docs/REGULAMIN_KONKURSU.md` na `public/regulamin/index.html` (link w Aktach). Uruchamiać po każdej zmianie regulaminu.
 - **Notatki o lukach** (`gapNotes` w pytaniu `fill`): „luka 3: z książki”, „luka 5: ze sprawy 1”, pokazywane w formularzu przed aktami. Treść od autora.
 - **Dzień premiery**: `docs/DZIEN_PREMIERY.md` i `scripts/rejestr-dnia.mjs` (harmonogram godzinowy do Workera i do pliku zapasowego).
+
+## Grudzień 2026: pomiary, gra bez sieci, test dymny, kartki do druku
+
+Szczegóły i liczby są w `docs/POMIARY.md`; tu tylko to, co trzeba wiedzieć przed zmianą kodu.
+
+- **Czcionki we własnym zakresie.** Caveat i Special Elite leżą w `src/styles/fonts/` (deklaracje w `src/styles/fonts.css`, licencje OFL w `public/licencje/`). W `index.html` nie ma odwołań do Google. Nowa czcionka = plik woff2 w repozytorium, nigdy link do cudzego serwera.
+- **Widoki tylko dla trybu biegłego ładują się osobno.** `#/liczby`, `#/sprostowanie`, `#/seria/<id>` idą przez `lazy()` i `import()` w `main.ts`, więc zwykły gracz ich nie pobiera. Nowy ekran, którego gracz nie widzi, powinien iść tą samą drogą.
+- **Gra bez sieci.** Wtyczka `precacheFile()` w `vite.config.ts` zapisuje `dist/precache.json` (lista zbudowanych plików js, css, woff2, plików `live/` i trzech nagrań). `warmCache()` w `main.ts` cztery sekundy po rejestracji service workera pobiera tę listę przez niego, raz na wersję (znacznik w `localStorage` pod `akta-lessu:cache`); przy oszczędzaniu danych pomija nagrania; stare pliki z `/assets/` usuwa. `public/sw.js` szuka w pamięci z `ignoreVary: true`, bo skrypty i czcionki są pobierane z innym nagłówkiem `Origin` niż przy dociąganiu. Poza listą zostają laboratoria (`komnata`, `miasto`, `sceny`, `skan`): bez sieci nie działają.
+- **Test dymny** (`npm run smoke`, `scripts/smoke.mjs`): trzy przejścia w Chromium na zbudowanej wersji (nowy gracz do pierwszego dokumentu, tryb biegłego przez wszystkie ekrany, sprawa 1 po odcięciu sieci), 44 sprawdzenia. Blokuje wszystkie żądania poza własną stronę i je liczy, więc niczego nie wysyła do serwera gry. Playwright nie jest w `package.json`: w GitHub Actions instaluje go krok wdrożenia, lokalnie trzeba go mieć osobno. Test, który nie przejdzie, zatrzymuje wdrożenie.
+- **Nagłówki.** Jeden `h1` (ukryty, w `index.html`), ekran w `main#app`. Tytuły dokumentów to `h4` z `aria-level` równym 3 (list komisarza: 2), żeby czytnik ekranu nie widział przeskoku poziomów. Sprawdzone narzędziem axe na 15 ekranach w obu motywach.
+- **Lejek wejścia.** `finishOnboarding(skipped)` wysyła raz zdarzenie `choice` o identyfikatorze `wejscie` z opcją `cale` albo `pominiete`; ekran `#/liczby` pokazuje oba liczniki.
+- **Seria ze źródeł** (`engine/seria.ts`, `content/seria/*.json`, widok `#/seria/<id>`): odcinki pilotażowe poza kanonem powieści, widoczne tylko w trybie biegłego. Reguły pilnowane testem: każda kartka ma stopkę „Źródło: …” z dosłownym cytatem albo „Rekonstrukcja redakcji na podstawie: …”, najwyżej siedem twierdzeń, co najmniej jedno „nie ustalono”.
+- **Pogoda i Wisła przez serwer gry** (`backend/src/miasto.ts`, `engine/miasto.ts`): przygotowane i wyłączone (`cityRelay: false`). Kolejność włączania jest w `docs/BACKEND.md`; odwrotna kolejność (flaga przed wdrożeniem serwera) odbiera graczom pasek pogody.
+- **Kartki do druku** (`docs/do-druku/`, `scripts/druk.mjs`): strony HTML w formacie A4 ze wspólnym `druk.css`, zamieniane na PDF przez Chromium. `biblioteka-sprawa-1.html` nie jest pisana ręcznie: skrypt składa ją z szablonu i z aktualnej treści sprawy 1, więc po zmianie sprawy wystarczy uruchomić skrypt ponownie. Kartki dla bibliotek i klubów mają napis „Szkic” do czasu zgody autora i nie zawierają adresów ani nazw instytucji.

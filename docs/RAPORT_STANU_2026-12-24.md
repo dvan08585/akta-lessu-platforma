@@ -75,20 +75,22 @@ Priorytety jak w liście zadań: **M** musi przed premierą, **P** powinno, **m*
 
 ### 4.1. Ja sam, od razu, bez Twojej decyzji
 
-Nic z tej listy nie zmienia przebiegu gry ani kanonu.
+**Stan na wieczór 24 XII 2026: dziewięć z dziesięciu pozycji zrobione** po Twoim „rób”. Dziesiąta czeka na Playtest 1.
 
-| # | Co | Po co | Praca |
+| # | Co | Stan | Gdzie |
 |---|---|---|---|
-| 1 | Test gry bez sieci: sprawa 1 od początku do końca w trybie samolotowym, dopisany do testu dymnego | piwnice i Podziemna Trasa nie mają zasięgu; dziś sprawdzone ręcznie, nie automatem | 1–2 h |
-| 2 | Test dymny uruchamiany automatycznie przy każdym wypchnięciu (GitHub Actions) | błąd nie dojdzie do graczy, nawet gdy zapomnę uruchomić test | 1 h |
-| 3 | Kolejność nagłówków w dokumentach | ostatnia uwaga dostępności | 1–2 h |
-| 4 | Pakiet na Playtest 1: arkusz obserwatora do druku, ankieta po sesji, wiadomość rekrutacyjna, instrukcja „co mówić, czego nie mówić” | PLAYTEST.md mówi, co mierzyć; brakuje kartek do ręki | 2 h |
-| 5 | Szkic „20 faktów” dla Towarzystwa Naukowego i parafii (C60) | Ty tylko wysyłasz; odpowiedź zabezpiecza fakty przed drukiem | 2 h |
-| 6 | Dwa PDF: „sprawa 1 w ciemności, 45 minut” na Noc Bibliotek i protokół dla klubów książki (C67) | zero złotych, zasięg przez biblioteki, które według badań BN rosną | 3 h |
-| 7 | Szkic rejestru godzinowego na dzień premiery, 6–12 wierszy (C57) | potrzebny na dzień premiery; Ty poprawiasz treść | 2 h |
-| 8 | Pośrednik pogody i stanu Wisły w serwerze, przygotowany i wyłączony | po Twojej decyzji (98) włącza się jednym wdrożeniem | 2–3 h |
-| 9 | README i ARCHITEKTURA uzupełnione o wszystko z grudnia | „jak to utrzymać przez dekadę” | 1 h |
-| 10 | Przegląd po Playteście 1: liczby z serwera wobec progów z raportu F | decyzja o długości wejścia i o wyblakłej zakładce | po PT1 |
+| 1 | Test gry bez sieci | **zrobione.** Test znalazł błąd: po jednej wizycie gra bez sieci otwierała pustą stronę. Naprawione i wdrożone | `docs/POMIARY.md`, sekcja „Gra bez sieci” |
+| 2 | Test dymny przy każdym wypchnięciu | **zrobione.** 44 sprawdzenia przed każdym wdrożeniem; nieudany test zatrzymuje wdrożenie | `.github/workflows/deploy.yml` |
+| 3 | Kolejność nagłówków w dokumentach | **zrobione.** Narzędzie axe: zero uwag na 15 ekranach w obu motywach | `docs/POMIARY.md` |
+| 4 | Pakiet na Playtest 1 | **zrobione.** Kartka prowadzącego, arkusz obserwatora, ankieta, wiadomości rekrutacyjne | `docs/do-druku/` |
+| 5 | Szkic „20 faktów” | **zrobione jako szkic.** Dwadzieścia pytań w czterech grupach; czeka na Twoją lekturę i na nazwę fundacji | `content-prywatne/DWADZIESCIA_FAKTOW.md` |
+| 6 | Dwie kartki dla bibliotek i klubów książki | **zrobione jako szkic.** Czekają na Twoją zgodę; kartka biblioteczna składa się sama z aktualnej treści sprawy 1 | `docs/do-druku/` |
+| 7 | Szkic rejestru na dzień premiery | **zrobione jako szkic.** Dziewięć godzin, 10:00–18:00; treść do Twojej poprawki | `content-prywatne/rejestr-dnia.szkic.json` |
+| 8 | Pośrednik pogody i stanu Wisły | **zrobione, wyłączone.** Włącza się po Twoim wdrożeniu serwera i zmianie jednej flagi | `docs/BACKEND.md` |
+| 9 | README i ARCHITEKTURA | **zrobione** | `README.md`, `docs/ARCHITEKTURA.md` |
+| 10 | Przegląd po Playteście 1 | czeka na Playtest 1 | |
+
+Czego nie sprawdziłem, choć zrobiłem: prawdziwych odpowiedzi serwisów pogody i IMGW przez nowy pośrednik (to środowisko nie ma do nich dostępu), wydruku kartek na prawdziwej drukarce, gry bez sieci na prawdziwym telefonie pod ziemią.
 
 Czego sam nie zrobię: testu na iPhonie (w tym środowisku jest tylko silnik Chrome), odcinka „Woda” (źródło nie wpuszcza automatów), niczego, co wymaga rozmowy z człowiekiem.
 
@@ -168,7 +170,7 @@ Progi po premierze (lista zadań) i progi własnego pomiaru (raport F): mierzyć
 ## 8. Moja rekomendacja na najbliższe dwa tygodnie
 
 1. Ty: wdrożenie serwera (2 minuty) i odpowiedź na pięć pytań z sekcji 3.
-2. Ja: pozycje 1, 2 i 4 z listy 4.1 (test bez sieci, test automatyczny, pakiet na Playtest 1).
+2. Ja: lista 4.1 jest zrobiona. Ty: przeczytaj trzy szkice (20 faktów, rejestr dnia premiery, kartki dla bibliotek) i powiedz, co poprawić.
 3. Ty: iPhone od początku do końca i pokój dwóch telefonów na dwóch telefonach.
 4. Ty: nazwa fundacji; ja zmieniam ją tego samego dnia.
 5. Razem: Playtest 1 w styczniu. Wszystko inne czeka na jego wynik.

@@ -222,9 +222,9 @@ Nie piszemy „pierwszy thriller o podziemiach Sandomierza”. Nie używamy post
 
 Zrobione i wdrożone (poprawki, które nie zmieniają przebiegu gry):
 - Czcionki dokumentów są w repozytorium, gra nie łączy się już z Google. Pierwszy ekran 1,8 s → 0,8 s. Szczegóły: `docs/POMIARY.md`.
-- Poprawki dostępności (nagłówek, obszar główny, podkreślone okruszki). Jedna uwaga została: kolejność nagłówków w dokumentach.
+- Poprawki dostępności (nagłówek, obszar główny, podkreślone okruszki). Kolejność nagłówków w dokumentach też poprawiona: narzędzie axe nie zgłasza już nic.
 - Lejek pierwszej sesji zmierzony: cztery stuknięcia i 27 s do pierwszego dokumentu, bez pisania. Nowy anonimowy licznik: wejście obejrzane czy pominięte.
-- `npm run smoke`: przejście całej gry w przeglądarce, 35 sprawdzeń. Uruchamiać przed większym wypchnięciem.
+- `npm run smoke`: przejście całej gry w przeglądarce, 44 sprawdzenia. Od 24 XII uruchamia się samo przed każdym wdrożeniem.
 - Raport `docs/panel-2026-12/F-co-dziala-liczby.md`: liczby z rynku ze źródłami i progi do własnego pomiaru.
 - Trzy odcinki próbne serii ze źródeł w trybie biegłego: pochodnia, szachy, zamek 1656. Wszystkie cytaty sprawdzone słowo w słowo z publikacją.
 
@@ -235,3 +235,19 @@ Zrobione i wdrożone (poprawki, które nie zmieniają przebiegu gry):
 
 ### Uwaga do liczników
 Moje kontrole żywej strony dopisały do liczników serwera jednego gracza i jedno „wejście pominięte” (razem z wcześniejszymi próbami: 6 graczy). Do wyzerowania przed premierą, punkt 97.
+
+## Dopisek z 24 XII 2026 (dzień): lista „co mogę sam” zrobiona
+
+Zrobione i wdrożone:
+- **Gra bez sieci.** Test znalazł błąd (po jednej wizycie gra bez sieci otwierała pustą stronę) i jest naprawiony: gra sama dociąga potrzebne pliki. Sprawa 1 daje się rozwiązać po odcięciu sieci; pilnuje tego test dymny.
+- **Test dymny przed każdym wdrożeniem**: 44 sprawdzenia; nieudany test zatrzymuje wdrożenie.
+- **Kartki do druku** w `docs/do-druku/` (PDF w `docs/do-druku/pdf/`): trzy na Playtest 1, „Sprawa 1 w ciemności” dla bibliotek, protokół dla klubów książki.
+- **Pośrednik pogody i Wisły** w serwerze, wyłączony.
+
+Szkice w `content-prywatne/` (poza repozytorium, do Twojej lektury): `DWADZIESCIA_FAKTOW.md`, `rejestr-dnia.szkic.json`.
+
+### A. Tylko Ty: nowe
+101. **Kartki dla bibliotek i klubów książki** (P): przeczytać oba szkice i powiedzieć „tak”, „nie” albo „popraw”. Do Twojej decyzji w szczególności: czy na kartce bibliotecznej może być zdanie „dokumenty są literacką fikcją” i czy zamknięcie („Zapis gołębnika”) wolno czytać ludziom, którzy nie mają książki. Bez zgody kartki nie wychodzą poza repozytorium.
+102. **Dwadzieścia faktów** (P): przeczytać listę, skreślić pytania, które już znasz, wysłać resztę. Najwięcej zależy od trzech: dzwon Piotr (15), less czy piaskowiec (9), zgoda klasztoru na fikcyjny grób na dziedzińcu (19).
+103. **Rejestr na dzień premiery** (P): poprawić szkic; moja zasada (pomiar przechodzi co godzinę na kolejne wzgórze w kolejności spraw) jest tylko propozycją.
+104. **Decyzja 98 ma teraz gotowe wykonanie** (m): po `npx wrangler deploy` i zmianie `cityRelay` na `true` telefon gracza nie łączy się z nikim poza grą. Kolejność kroków w `docs/BACKEND.md`.
