@@ -1,0 +1,87 @@
+{
+  "id": "zamek1656",
+  "status": "ODCINEK PRÓBNY. Widoczny tylko w trybie biegłego. Bez postaci i świata powieści. Oparty na jednym artykule naukowym; cytaty pamiętnikarzy znamy z drugiej ręki. Przed pokazaniem komukolwiek trzeba wykonać listę z końca strony.",
+  "kicker": "Akta ze źródeł · odcinek próbny",
+  "title": "Szwedzki napitek",
+  "lead": "Wiosną 1656 roku zamek w Sandomierzu wyleciał w powietrze na oczach dwóch armii. Jedna strona zrobiła z tego rycinę z orkiestrą. Druga liczyła zabitych i do dziś nie doliczyła się jednej liczby. Przeczytaj sześć kartek i rozdziel sześć twierdzeń na trzy szuflady.",
+  "place": "Wzgórze Zamkowe",
+  "docs": [
+    {
+      "id": "rycina",
+      "title": "Kartka 1 · Rycina",
+      "paragraphs": [
+        "Na szwedzkiej rycinie „Gesta ad Sandomiriam” wybuch zamku oznaczono literą F: roztrzaskane mury, odłamki skał i dym na całe niebo. Na pierwszym planie stoi wojsko szwedzkie i patrzy z brzegu. Muzycy grają triumf.",
+        "Narysował to Erik Dahlbergh. Rycinę wykonaną według jego rysunku wydrukowano w 1696 r. w księdze sławiącej czyny króla Karola X Gustawa.",
+        "Szwedzkie źródła datują wydarzenie na 24 marca. Polskie opracowania podają 3 kwietnia 1656 r. Szwedzi liczyli wtedy dni według kalendarza juliańskiego."
+      ],
+      "basis": { "kind": "rekonstrukcja", "text": "K. Łopatecki, „Szwedzkie napoje” czyli rzecz o wysadzeniu zamku w Sandomierzu w świetle grafiki Gesta ad Sandomiriam Erika Dahlbergha, [w:] Stan badań nad wielokulturowym dziedzictwem dawnej Rzeczypospolitej, t. VII, Białystok 2017, s. 151–152, 164, 172." }
+    },
+    {
+      "id": "lonty",
+      "title": "Kartka 2 · Lonty",
+      "paragraphs": [
+        "„Pod nadzorem Gabriela Anastasiusa podłożono w trzech miejscach w piwnicy prochy, po czym podpalono lonty, które opóźniały wybuch o dwie godziny, i rozpoczęto ostateczną ewakuację.”",
+        "„Powstrzymano i wybito jedynie ostatni 30-osobowy oddział opuszczający zamek, a konstruktora bomby złapano”"
+      ],
+      "basis": { "kind": "zrodlo", "text": "K. Łopatecki, „Szwedzkie napoje”…, Białystok 2017, s. 156–157." }
+    },
+    {
+      "id": "zakaz",
+      "title": "Kartka 3 · Zakaz",
+      "paragraphs": [
+        "„Podkreślić należy, że dowództwo koronne miało informacje o podstępie Szwedów, lecz pomimo wyraźnego zakazu Czarnieckiego rozpoczęła się grabież”",
+        "„W trakcie plądrowania nastąpił potężny wybuch, który doprowadził do całkowitego zniszczenia zamku i do śmierci około pół tysiąca żołnierzy”"
+      ],
+      "basis": { "kind": "zrodlo", "text": "K. Łopatecki, „Szwedzkie napoje”…, Białystok 2017, s. 157." }
+    },
+    {
+      "id": "rachunek",
+      "title": "Kartka 4 · Rachunek",
+      "paragraphs": [
+        "Historyk, który zestawił relacje obu stron, przyjmuje około pół tysiąca zabitych. Strona szwedzka utrzymywała, że zginęło 1200 osób. W niektórych relacjach mówiono o dwóch tysiącach.",
+        "Spaliły się też akta sądowe województwa. Sądy miały z tym kłopot przez dziesięciolecia."
+      ],
+      "basis": { "kind": "rekonstrukcja", "text": "K. Łopatecki, „Szwedzkie napoje”…, Białystok 2017, s. 157–158 i 172." }
+    },
+    {
+      "id": "ogien",
+      "title": "Kartka 5 · Ogień w mieście",
+      "paragraphs": [
+        "W tych samych dniach spłonęło miasto. Od czego, relacje mówią różnie.",
+        "Pamiętnikarz Mikołaj Jemiołowski: polskie dowództwo kazało podpalić budynki koło zamku i liczyło, że ogień przejdzie na zamek. Wiatr się odwrócił i poszło na miasto, „tak że ledwie w Sendomierzu całym dwie albo trzy chałupki i to co pod murem ocalały”.",
+        "Kronikarz Wespazjan Kochowski: miasto podpalili obrońcy zamku.",
+        "Dwaj autorzy z XIX wieku, Baliński i Lipiński: miasto zapaliło się od wybuchu.",
+        "Historyk idzie za Jemiołowskim. Dwie pozostałe wersje odnotowuje i nie rozstrzyga."
+      ],
+      "basis": { "kind": "rekonstrukcja", "text": "K. Łopatecki, „Szwedzkie napoje”…, Białystok 2017, s. 156 z przypisami 25 i 26 (tam cytat z pamiętnika M. Jemiołowskiego, wyd. Warszawa 2000, s. 186)." }
+    },
+    {
+      "id": "bobola",
+      "title": "Kartka 6 · Pan Bobola",
+      "paragraphs": [
+        "„Pamiętacie, coście w sandomierskim zamku zdradziecko prochy na Polaków podsadzili, a przecie i tam Pan Bóg obronił od śmierci, kogo miał obronić; wyrzuciły prochy pana Bobolę, szlachcica tamecznego, i z koniem aż za Wisłę na drugą stronę, a przecie zdrowy został”"
+      ],
+      "basis": { "kind": "zrodlo", "text": "J. Ch. Pasek, Pamiętniki, oprac. R. Pollak, Warszawa 1963, s. 87; cytat za: K. Łopatecki, „Szwedzkie napoje”…, Białystok 2017, s. 160." }
+    }
+  ],
+  "claims": [
+    { "id": "t1", "text": "Daty 24 marca i 3 kwietnia 1656 r. oznaczają ten sam dzień.", "verdict": "ustalono", "doc": "rycina", "why": "Szwedzi liczyli dni według kalendarza juliańskiego, który w XVII wieku był o dziesięć dni za gregoriańskim. To jedna data zapisana na dwa sposoby." },
+    { "id": "t2", "text": "Wykonawca zamachu odpłynął ze Szwedami.", "verdict": "wykluczono", "doc": "lonty", "why": "Konstruktora bomby złapano. Historyk podaje dalej, że w polskie ręce dostał się porucznik artylerii Gabriel Anastasius." },
+    { "id": "t3", "text": "Polscy dowódcy nie wiedzieli o podstępie.", "verdict": "wykluczono", "doc": "zakaz", "why": "Dowództwo miało informacje o podstępie, a Czarniecki wyraźnie zakazał wchodzić. Grabież zaczęła się wbrew zakazowi." },
+    { "id": "t4", "text": "Źródła podają tę samą liczbę zabitych.", "verdict": "wykluczono", "doc": "rachunek", "why": "Są trzy liczby: około pięciuset, tysiąc dwieście i dwa tysiące. Najwyższe pochodzą od strony, która się zwycięstwem chwaliła." },
+    { "id": "t5", "text": "Miasto podpalili obrońcy zamku.", "verdict": "nie-ustalono", "doc": "ogien", "why": "Tak pisze Kochowski. Jemiołowski obwinia polskie dowództwo i zmienny wiatr, autorzy z XIX wieku sam wybuch. Artykuł, z którego korzystamy, tego nie rozstrzyga." },
+    { "id": "t6", "text": "Opowieść o Boboli wyrzuconym z koniem za Wisłę zapisał pamiętnikarz z XVII wieku.", "verdict": "ustalono", "doc": "bobola", "why": "Zapisał ją Jan Chryzostom Pasek. Ustalone jest to, że opowieść krążyła i została zapisana; czy tak było, tego kartka nie mówi." }
+  ],
+  "closing": [
+    "Szwedzka rycina pokazuje dym na całe niebo i muzyków grających triumf. Historyk pisze wprost, do czego służył ten widok: klęskę zamieniał w sukces.",
+    "Ilu zginęło i kto podpalił miasto, o tym relacje mówią różnie. Zgadzają się w jednym: ostrzeżenie było i zakaz był."
+  ],
+  "todo": [
+    "Otworzyć wydania pamiętników (Jemiołowski 2000, Kochowski 1966, Pasek 1963, Holsten 1980) i sprawdzić cytaty u źródła, nie z drugiej ręki.",
+    "Poprosić autora artykułu o zgodę na cytaty i pokazać mu tekst; zapytać o wcześniejszą wersję pracy z 2013 r.",
+    "Ustalić w Muzeum Zamkowym, co przetrwało wybuch: pamiętnikarz pisze „brama z jednym kątem”, popularne opisy mówią o skrzydle zachodnim. Dopiero potem dopisać kartkę o tym, co stoi dziś.",
+    "Zdobyć reprodukcję ryciny z prawem do publikacji i pokazać ją zamiast opisu.",
+    "Nie dopisywać obrazu z katedry przedstawiającego ocalenie Boboli: należy do cyklu, którego gra nie dotyka.",
+    "W artykule szwedzka data 18 marca ma odpowiadać 27 marca; rachunek daje 28. Nie używać tej pary dat bez sprawdzenia."
+  ]
+}

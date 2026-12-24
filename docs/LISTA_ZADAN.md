@@ -217,3 +217,21 @@ Tło: `docs/PANEL_2026-12_ROZSZERZENIA.md` (synteza, sekcja 11 z weryfikacją) i
 
 ### Czego nadal nie robimy (dopisane przez panel rozszerzeń)
 Nie piszemy „pierwszy thriller o podziemiach Sandomierza”. Nie używamy postaci ani tytułów cudzych kryminałów i seriali. Nie używamy herbu ani logo miasta. Nie robimy zagadek z oskarżeń o mord rytualny, z getta 1942 ani z powodzi 2010. Nie prowadzimy trasy pod chór katedry. Nie stawiamy pieczęci w Archiwum Państwowym. Nie obchodzimy zabezpieczeń cudzych stron przy zbieraniu źródeł.
+
+## Dopisek z nocy 24 XII 2026 (druga noc)
+
+Zrobione i wdrożone (poprawki, które nie zmieniają przebiegu gry):
+- Czcionki dokumentów są w repozytorium, gra nie łączy się już z Google. Pierwszy ekran 1,8 s → 0,8 s. Szczegóły: `docs/POMIARY.md`.
+- Poprawki dostępności (nagłówek, obszar główny, podkreślone okruszki). Jedna uwaga została: kolejność nagłówków w dokumentach.
+- Lejek pierwszej sesji zmierzony: cztery stuknięcia i 27 s do pierwszego dokumentu, bez pisania. Nowy anonimowy licznik: wejście obejrzane czy pominięte.
+- `npm run smoke`: przejście całej gry w przeglądarce, 35 sprawdzeń. Uruchamiać przed większym wypchnięciem.
+- Raport `docs/panel-2026-12/F-co-dziala-liczby.md`: liczby z rynku ze źródłami i progi do własnego pomiaru.
+- Trzy odcinki próbne serii ze źródeł w trybie biegłego: pochodnia, szachy, zamek 1656. Wszystkie cytaty sprawdzone słowo w słowo z publikacją.
+
+### A. Tylko Ty: nowe
+98. **Pogoda i stan Wisły** (m): gra pyta o nie dwa obce serwery (open-meteo.com i IMGW) prosto z telefonu gracza. Nie wysyła żadnych danych o graczu, ale tamte serwery widzą jego adres IP. Do wyboru: dopisać jedno zdanie w „O grze” albo przepuścić te zapytania przez własny serwer (2–3 h pracy, potem `wrangler deploy`).
+99. **Wejście do gry** (m, po Playteście 1): 21 z 27 sekund to wyreżyserowane czekanie. Decyzja o skróceniu dopiero po liczniku pominięć.
+100. **Wyblakła zakładka w sprawie 1** (m, Playtest 1): zapytać testerów, czy dokument czytelny tylko o świcie albo na miejscu zachęca, czy zgrzyta w pierwszej minucie.
+
+### Uwaga do liczników
+Moje kontrole żywej strony dopisały do liczników serwera jednego gracza i jedno „wejście pominięte” (razem z wcześniejszymi próbami: 6 graczy). Do wyzerowania przed premierą, punkt 97.

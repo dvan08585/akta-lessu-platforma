@@ -67,7 +67,7 @@ console.log("Nowy gracz");
     await p.goto(BASE + r); await p.waitForTimeout(500);
     ok((await p.locator("#tresc").innerText()).trim().length > 40 && (await s.noScroll()), `ekran ${r} ma treść i mieści się w szerokości`);
   }
-  for (const r of ["#/sprostowanie", "#/seria/pochodnia", "#/seria/szachy", "#/liczby"]) {
+  for (const r of ["#/sprostowanie", "#/seria/pochodnia", "#/seria/szachy", "#/seria/zamek1656", "#/liczby"]) {
     await p.goto(BASE + r); await p.waitForTimeout(700);
     ok(await p.locator("article.doc, .gatebox").count() === 0, `ekran ${r} zamknięty dla gracza`);
   }
@@ -89,7 +89,7 @@ console.log("Tryb biegłego");
     await p.goto(BASE + `#/brama/${g}`); await p.waitForTimeout(600);
     ok((await p.locator("#tresc h2").count()) > 0 && (await s.noScroll()), `brama ${g} otwiera się i mieści w szerokości`);
   }
-  for (const [r, sel, min] of [["#/sprostowanie", "article.doc p b", 10], ["#/seria/pochodnia", ".basis", 4], ["#/seria/szachy", ".basis", 4], ["#/protokol", "#tresc h2", 1], ["#/paszport", ".pp-row", 7], ["#/miedzy/siedem-palcow", "#tresc button", 1]]) {
+  for (const [r, sel, min] of [["#/sprostowanie", "article.doc p b", 10], ["#/seria/pochodnia", ".basis", 4], ["#/seria/szachy", ".basis", 4], ["#/seria/zamek1656", ".basis", 4], ["#/protokol", "#tresc h2", 1], ["#/paszport", ".pp-row", 7], ["#/miedzy/siedem-palcow", "#tresc button", 1]]) {
     await p.goto(BASE + r); await p.waitForTimeout(900);
     ok((await p.locator(sel).count()) >= min && (await s.noScroll()), `ekran ${r} kompletny`);
   }

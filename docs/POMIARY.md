@@ -69,7 +69,7 @@ Przed każdym wypchnięciem większej zmiany (od 24 XII):
 npm run build && npm run smoke
 ```
 
-Test dymny przechodzi grę w przeglądarce jako nowy gracz i jako biegły: 33 sprawdzenia, w tym „pierwszy dokument po czterech stuknięciach”, „żadnych żądań do obcych serwerów”, „ekrany testowe zamknięte dla gracza” i brak poziomego przewijania na każdej bramie. Do serwera gry niczego nie wysyła. Wymaga Playwrighta (`npm i -D playwright && npx playwright install chromium`).
+Test dymny przechodzi grę w przeglądarce jako nowy gracz i jako biegły: 35 sprawdzeń, w tym „pierwszy dokument po czterech stuknięciach”, „żadnych żądań do obcych serwerów”, „ekrany testowe zamknięte dla gracza” i brak poziomego przewijania na każdej bramie. Do serwera gry niczego nie wysyła. Wymaga Playwrighta (`npm i -D playwright && npx playwright install chromium`).
 
 Pełny pomiar:
 

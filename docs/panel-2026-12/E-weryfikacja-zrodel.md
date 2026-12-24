@@ -96,4 +96,4 @@ Osiem stron, o które prosił ten raport, autor dopuścił 24 XII; wyniki są w 
 
 ## Wniosek dla kolejności (stan na 24 XII)
 
-Trzy tematy mają dziś pełne oparcie w przeczytanych publikacjach: pochodnia, szachy i wysadzenie zamku. „Woda” czeka na jeden artykuł, którego strona nie wpuszcza automatów. Korona czeka na człowieka albo na odpowiedź muzeum. Kolejność pisania: pochodnia (jest), szachy (jest), zamek 1656, potem „Woda”.
+Trzy tematy mają dziś pełne oparcie w przeczytanych publikacjach: pochodnia, szachy i wysadzenie zamku. Wszystkie trzy mają już odcinki próbne w trybie biegłego (zamek 1656 dopisany w nocy 24 XII; pominięto w nim obraz z katedry i pytanie, co przetrwało wybuch, bo to wymaga rozmowy z Muzeum Zamkowym). „Woda” czeka na jeden artykuł, którego strona nie wpuszcza automatów. Korona czeka na człowieka albo na odpowiedź muzeum. Kolejność pisania: pochodnia (jest), szachy (jest), zamek 1656, potem „Woda”.
