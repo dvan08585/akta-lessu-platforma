@@ -20,7 +20,7 @@ export function viewPaszport(app: App): HTMLElement {
     rows.append(h("div", { class: "pp-row" },
       h("div", { class: "pp-n" }, String(g.n)),
       h("div", { class: "pp-t" }, h("b", {}, g.name), h("small", {}, c ? c.title : ""), h("small", { class: "pp-when" }, when ? `przebyta ${when}` : "jeszcze nieprzebyta")),
-      h("div", { class: "pp-stamp", "aria-label": "miejsce na pieczęć" })));
+      h("div", { class: "pp-stamp", role: "img", "aria-label": "miejsce na pieczęć" })));
   }
   sheet.append(rows);
   const foot = h("div", { class: "pp-foot" }, seal(app.solvedGates().filter((g) => { const x = GESTURE_OF[g]; return !x || s.interludesDone.includes(x) || s.testMode; }), s.unstableGates, s.seed, 120));

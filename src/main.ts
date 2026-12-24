@@ -3,9 +3,6 @@ import { startLess } from "./ui/less";
 import { viewIntro, viewMap, viewGate, viewNotebook, viewAkta, viewBody, viewInbox, viewOnboarding, viewSettings } from "./ui/views";
 import { viewProtokol } from "./ui/protokol";
 import { viewPaszport } from "./ui/paszport";
-import { viewLiczby } from "./ui/liczby";
-import { viewSprostowanie } from "./ui/sprostowanie";
-import { viewSeria } from "./ui/seria";
 import { sendEvent } from "./engine/wspolny";
 import { save } from "./engine/state";
 import { viewInterlude } from "./ui/interludes";
@@ -26,6 +23,14 @@ export function applyTheme(): void {
 }
 setInterval(applyTheme, 60000);
 
+/** Widok doładowywany: pusty ekran, który podmienia się na właściwy, gdy kod dojdzie (o ile gracz nie poszedł już dalej). */
+function lazy(load: () => Promise<HTMLElement>): HTMLElement {
+  const holder = document.createElement("section"); holder.className = "fade-in";
+  load().then((v) => { if (!holder.isConnected) return; v.id = "tresc"; v.setAttribute("tabindex", "-1"); holder.replaceWith(v); })
+    .catch(() => { holder.textContent = "Nie udało się wczytać tego ekranu. Sprawdź sieć i spróbuj ponownie."; });
+  return holder;
+}
+
 function route() {
   applyTheme();
   navigator.storage?.persist?.().catch(() => { /* przeglądarka bez trwałego zapisu */ });
@@ -44,9 +49,10 @@ function route() {
   else if (hash.startsWith("#/zeszyt")) view = viewNotebook(app);
   else if (hash.startsWith("#/protokol")) view = viewProtokol(app);
   else if (hash.startsWith("#/paszport")) view = viewPaszport(app);
-  else if (hash.startsWith("#/liczby")) view = viewLiczby(app);
-  else if (hash.startsWith("#/sprostowanie")) view = viewSprostowanie(app);
-  else if (hash.startsWith("#/seria/")) view = viewSeria(app, hash.slice("#/seria/".length).split("?")[0]);
+  // Ekrany tylko dla trybu biegłego ładują się osobno: gracz nie pobiera ich kodu ani treści.
+  else if (hash.startsWith("#/liczby")) view = lazy(() => import("./ui/liczby").then((x) => x.viewLiczby(app)));
+  else if (hash.startsWith("#/sprostowanie")) view = lazy(() => import("./ui/sprostowanie").then((x) => x.viewSprostowanie(app)));
+  else if (hash.startsWith("#/seria/")) view = lazy(() => import("./ui/seria").then((x) => x.viewSeria(app, hash.slice("#/seria/".length).split("?")[0])));
   else if (hash.startsWith("#/ustawienia")) view = viewSettings(app);
   else if (hash.startsWith("#/akta")) view = viewAkta(app);
   else if (hash.startsWith("#/o-ciele")) view = viewBody(app);
