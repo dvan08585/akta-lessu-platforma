@@ -21,6 +21,8 @@
   },
   "guest": { "enabled": false, "unlockChapters": [0] },
   "guestNote": "Kody gościa (sprawa dla przyjezdnych, gra bez książki). Wyłączone do decyzji autora. Włączenie: enabled true + pula na serwerze (scripts/kody-goscia.mjs). unlockChapters: które rozdziały otwiera kod.",
+  "cityRelay": false,
+  "cityRelayNote": "Pogoda i stan Wisły przez własny serwer (GET /miasto) zamiast wprost z open-meteo i IMGW. Włączyć dopiero po wdrożeniu serwera (wrangler deploy); wtedy telefon gracza nie łączy się z nikim poza serwerem gry.",
   "fundacjaNazwa": "Sandomierska Memoria",
   "fundacjaNote": "Nazwa własna fikcyjnej fundacji (po słowie Fundacja, które się odmienia). Zmiana: node scripts/nazwa-fundacji.mjs \"Nowa Nazwa\" --zapisz. Test pilnuje, żeby w treści nie została stara.",
   "footer": "Program edukacyjny „Sandomierz Pod Spodem”. Partner: Fundacja Sandomierska Memoria. Kopia dla biegłego.",

@@ -53,3 +53,19 @@ Znikają liczniki i znaczniki „już policzono”. Zostają: rejestr na żywo i
 
 ## Limity planu darmowego
 100 000 żądań dziennie na Workers, Durable Objects w planie darmowym od 2025. Przy 10 000 graczy dziennie to kilkanaście tysięcy żądań. Wystarczy.
+
+## Pogoda i stan Wisły przez serwer gry (przygotowane, wyłączone)
+
+Dziś gra pyta o pogodę (open-meteo.com) i o stan Wisły (IMGW) wprost z telefonu gracza. Nie wysyła żadnych danych o graczu, ale oba serwery widzą jego adres IP, a z IMGW telefon pobiera całą listę wodowskazów w kraju.
+
+Od 24 XII 2026 serwer gry ma trasę `GET /miasto`, która zwraca `{ tempC, snowing, wislaCm, at }`. Serwer sam pyta oba źródła najwyżej raz na 30 minut dla wszystkich graczy razem (gdy oba milczą, ponawia po 2 minutach; gdy milczy jedno, zostawia poprzednią wartość). Logika jest w `backend/src/miasto.ts` i ma testy.
+
+Włączenie, w tej kolejności:
+
+1. `cd backend && npx wrangler deploy`
+2. Sprawdzić w przeglądarce adres serwera z końcówką `/miasto`: powinna być temperatura i stan wody, nie puste pola.
+3. W `src/content/config.json` zmienić `"cityRelay": false` na `true` i wypchnąć.
+
+Po włączeniu telefon gracza łączy się wyłącznie ze stroną gry i z serwerem gry. Wtedy w `scripts/smoke.mjs` można usunąć z listy dozwolonych hostów open-meteo i IMGW, żeby test pilnował tego na stałe.
+
+Czego nie sprawdziłem: prawdziwych odpowiedzi obu źródeł przez serwer, bo środowisko, w którym powstał kod, nie ma do nich dostępu. Sprawdzone są: rozbiór odpowiedzi na przykładowych danych, zachowanie przy braku źródeł, pamięć 30 minut i gra z włączoną flagą na podstawionej odpowiedzi. Dlatego krok 2 jest obowiązkowy.

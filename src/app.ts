@@ -2,6 +2,7 @@ import type { CaseData, Chapter, GateStatus, MapData, SaveState } from "./engine
 import type { GuestConfig } from "./engine/gosc";
 import { isChapterUnlocked, nextLockedChapter, placeFromUrl, isReleased, type TimeConfig } from "./engine/unlock";
 import { load, save, touchStreak } from "./engine/state";
+import { setCityRelay } from "./engine/miasto";
 import mapJson from "./content/map.json";
 import chaptersJson from "./content/chapters.json";
 import configJson from "./content/config.json";
@@ -22,7 +23,7 @@ import { unseal, sealKeyFromCode } from "./engine/seal";
 import type { Mikro } from "./engine/daily";
 import { silentHills } from "./engine/pair";
 
-export interface Config extends TimeConfig { testCodeHash?: string; doneCodeHash?: string; backendUrl: string; title: string; share: { url: string; hashtag: string }; footer: string; fundacjaNazwa: string; guest?: GuestConfig; bookUrl: string; newsletter: { action: string; fieldName: string; method: string }; analyticsDomain: string }
+export interface Config extends TimeConfig { testCodeHash?: string; doneCodeHash?: string; backendUrl: string; title: string; share: { url: string; hashtag: string }; footer: string; fundacjaNazwa: string; guest?: GuestConfig; cityRelay?: boolean; bookUrl: string; newsletter: { action: string; fieldName: string; method: string }; analyticsDomain: string }
 export type Reward = { title: string; note: string; paragraphs: string[] };
 
 export class App {
@@ -35,6 +36,8 @@ export class App {
   mikro: Mikro[] = mikroJson as Mikro[];
   messages: MessageRule[] = messagesJson as MessageRule[];
   state: SaveState = load();
+  /** Pogoda i Wisła przez własny serwer zamiast wprost z telefonu; włącza config.cityRelay (domyślnie wyłączone). */
+  private relayReady = (() => { setCityRelay(this.cfg.cityRelay && this.cfg.backendUrl ? this.cfg.backendUrl : null); return true; })();
   now = () => new Date();
   /** Wzgórza, na których zawieszka TEGO gracza milczy (mapa 5/7). Ustalane z ziarna przy starcie. */
   silent: number[] = [];

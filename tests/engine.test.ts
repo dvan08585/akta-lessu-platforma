@@ -368,3 +368,27 @@ describe("kody gościa", () => {
     expect((await redeem(s, A, h, 20 + 3600001)).body).toEqual({ ok: true }); // po godzinie puszcza
   });
 });
+
+import { parsePogoda, parseWisla, fetchMiasto } from "../backend/src/miasto";
+describe("pośrednik pogody i Wisły (serwer)", () => {
+  const pogoda = { current: { temperature_2m: -3.4, snowfall: 0.2, weather_code: 71 } };
+  const wisla = [{ stacja: "Zawichost", stan_wody: "250" }, { stacja: "Sandomierz", stan_wody: "231" }];
+  const fetcher = (odp: Record<string, unknown>) => async (url: string) => { const k = Object.keys(odp).find((x) => url.includes(x)); if (!k) throw new Error("brak sieci"); return { ok: true, json: async () => odp[k] }; };
+  it("czyta temperaturę, śnieg i wodowskaz Sandomierz", () => {
+    expect(parsePogoda(pogoda)).toEqual({ tempC: -3.4, snowing: true });
+    expect(parsePogoda({ current: { temperature_2m: 12, snowfall: 0, weather_code: 3 } })).toEqual({ tempC: 12, snowing: false });
+    expect(parseWisla(wisla)).toBe(231);
+  });
+  it("odrzuca odpowiedzi w złym kształcie i wartości spoza zakresu", () => {
+    expect(parsePogoda(null)).toBeNull(); expect(parsePogoda({ current: {} })).toBeNull(); expect(parsePogoda("<html>")).toBeNull();
+    expect(parseWisla({})).toBeNull(); expect(parseWisla([{ stacja: "Sandomierz", stan_wody: null }])).toBeNull(); expect(parseWisla([{ stacja: "Sandomierz", stan_wody: "99999" }])).toBeNull();
+  });
+  it("gdy jedno źródło milczy, zostaje poprzednia wartość; gdy milczą oba i nie ma poprzedniej, są puste pola", async () => {
+    const now = new Date("2027-01-10T12:00:00Z");
+    const oba = await fetchMiasto(null, fetcher({ "open-meteo": pogoda, imgw: wisla }), now);
+    expect(oba).toEqual({ tempC: -3.4, snowing: true, wislaCm: 231, at: now.toISOString() });
+    const bezWisly = await fetchMiasto(oba, fetcher({ "open-meteo": { current: { temperature_2m: 1, snowfall: 0, weather_code: 0 } } }), now);
+    expect(bezWisly).toMatchObject({ tempC: 1, snowing: false, wislaCm: 231 });
+    expect(await fetchMiasto(null, fetcher({}), now)).toMatchObject({ tempC: null, snowing: null, wislaCm: null });
+  });
+});

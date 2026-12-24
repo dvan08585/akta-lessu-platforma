@@ -16,6 +16,7 @@
  */
 import { addCodes, poolInfo, redeem, type Store } from "./goscie";
 
+import { fetchMiasto, MIASTO_TTL_MS, type Miasto } from "./miasto";
 export interface Env { STATS: DurableObjectNamespace; ROOM: DurableObjectNamespace; ALLOWED_ORIGIN: string; ADMIN_TOKEN?: string }
 
 const json = (data: unknown, origin: string, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": origin, "access-control-allow-headers": "content-type, authorization", "access-control-allow-methods": "GET, POST, PUT, OPTIONS", "cache-control": "no-store" } });
@@ -57,6 +58,15 @@ export class Stats {
     const now = Date.now();
     const ok = (d: unknown, status = 200) => new Response(JSON.stringify(d), { status });
 
+    if (url.pathname === "/miasto" && req.method === "GET") {
+      // Pogoda i Wisła przez serwer gry: jedno pobranie na 30 minut dla wszystkich graczy.
+      const c = (await this.state.storage.get<Miasto>("miasto")) ?? null;
+      const pusty = !!c && c.tempC === null && c.wislaCm === null; // oba źródła milczały: spróbuj ponownie po dwóch minutach, nie po trzydziestu
+      if (c && now - Date.parse(c.at) < (pusty ? 2 * 60 * 1000 : MIASTO_TTL_MS)) return ok(c);
+      const m = await fetchMiasto(c, (u, init) => fetch(u, init), new Date(now));
+      await this.state.storage.put("miasto", m);
+      return ok(m);
+    }
     if (url.pathname === "/stats" && req.method === "GET") {
       const humNow = Object.values(hum).filter((t) => now - t < 90000).length;
       return ok({ players: Object.keys(counts.players).length, gates: counts.gates, seventh: counts.seventh, choices: counts.choices, hum: { now: humNow, total: counts.humTotal }, rites: counts.rites ?? {}, pwa: counts.pwa ?? 0, readingsBack: counts.readingsBack ?? 0 });
